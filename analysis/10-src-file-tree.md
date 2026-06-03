@@ -1,0 +1,2222 @@
+# 附錄B：src 詳細檔案樹（含檔案說明）
+
+[返回總目錄](../README.md)
+
+## 1. 說明
+
+- 本文按 `src/` 的真實目錄結構遞迴展開。
+- 當前檔案樹共覆蓋 1902 個原始碼檔案。
+- 每個檔案後都帶一行用途說明；說明基於目錄位置、命名約定以及已有靜態分析結論生成，適合做快速索引，不替代逐檔案原始碼閱讀。
+- 目錄說明優先幫助你理解該目錄在整體架構中的職責，檔案說明則聚焦這個檔案在本目錄中的角色。
+
+## 2. src 檔案樹
+
+- `src/`：專案主原始碼目錄，承載入口、執行核心、UI、工具、服務層與基礎設施。
+  - `assistant/`：助手側會話歷史與輔助狀態。
+    - `sessionHistory.ts`：處理assistant 輔助模組中的歷史記錄與回放。
+  - `bootstrap/`：啟動期狀態準備與引導裝配。
+    - `state.ts`：維護bootstrap 模組相關狀態。
+  - `bridge/`：bridge / remote bridge 會話橋接與跨端通訊。
+    - `bridgeApi.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `bridgeConfig.ts`：定義bridge 子系統的設定項與預設值。
+    - `bridgeDebug.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `bridgeEnabled.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `bridgeMain.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `bridgeMessaging.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `bridgePermissionCallbacks.ts`：處理bridge 子系統中的權限決策、說明或橋接邏輯。
+    - `bridgePointer.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `bridgeStatusUtil.ts`：計算、展示或同步bridge 子系統狀態。
+    - `bridgeUI.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `capacityWake.ts`：bridge 子系統中的 `capacityWake` 模組，負責該主題下的具體實現。
+    - `codeSessionApi.ts`：處理bridge 子系統中的會話狀態、會話資料或會話同步。
+    - `createSession.ts`：負責bridge 子系統的建立與裝配邏輯。
+    - `debugUtils.ts`：提供bridge 子系統的輔助函式與通用邏輯。
+    - `envLessBridgeConfig.ts`：定義bridge 子系統的設定項與預設值。
+    - `flushGate.ts`：bridge 子系統中的 `flushGate` 模組，負責該主題下的具體實現。
+    - `inboundAttachments.ts`：bridge 子系統中的 `inboundAttachments` 模組，負責該主題下的具體實現。
+    - `inboundMessages.ts`：處理bridge 子系統中的訊息構造、映射或渲染。
+    - `initReplBridge.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `jwtUtils.ts`：提供bridge 子系統的輔助函式與通用邏輯。
+    - `pollConfig.ts`：定義bridge 子系統的設定項與預設值。
+    - `pollConfigDefaults.ts`：bridge 子系統中的 `pollConfigDefaults` 模組，負責該主題下的具體實現。
+    - `remoteBridgeCore.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `replBridge.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `replBridgeHandle.ts`：處理bridge 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `replBridgeTransport.ts`：實現bridge 子系統的傳輸層。
+    - `sessionIdCompat.ts`：處理bridge 子系統中的會話狀態、會話資料或會話同步。
+    - `sessionRunner.ts`：處理bridge 子系統中的會話狀態、會話資料或會話同步。
+    - `trustedDevice.ts`：bridge 子系統中的 `trustedDevice` 模組，負責該主題下的具體實現。
+    - `types.ts`：定義bridge 子系統使用的型別、介面或結構。
+    - `workSecret.ts`：bridge 子系統中的 `workSecret` 模組，負責該主題下的具體實現。
+  - `buddy/`：buddy 形象、提示與伴隨通知能力。
+    - `companion.ts`：buddy 模組中的 `companion` 模組，負責該主題下的具體實現。
+    - `CompanionSprite.tsx`：渲染buddy 模組中的 `CompanionSprite` 元件。
+    - `prompt.ts`：定義buddy 模組的提示詞、模板或引導文案。
+    - `sprites.ts`：buddy 模組中的 `sprites` 模組，負責該主題下的具體實現。
+    - `types.ts`：定義buddy 模組使用的型別、介面或結構。
+    - `useBuddyNotification.tsx`：提供buddy 模組相關的 React Hook。
+  - `cli/`：CLI 非互動輸出、傳輸層與命令列適配。
+    - `exit.ts`：CLI 子系統中的 `exit` 模組，負責該主題下的具體實現。
+    - `handlers/`：CLI 子命令/事件處理器。
+      - `agents.ts`：`handlers` CLI 模組中的 `agents` 模組，負責該主題下的具體實現。
+      - `auth.ts`：處理`handlers` CLI 模組中的認證、授權或憑證邏輯。
+      - `autoMode.ts`：定義`handlers` CLI 模組中的模式列舉或模式切換邏輯。
+      - `mcp.tsx`：處理`handlers` CLI 模組中的 MCP 整合邏輯。
+      - `plugins.ts`：處理`handlers` CLI 模組中的外掛載入、管理或驗證邏輯。
+      - `util.tsx`：渲染`handlers` CLI 模組中的 `util` 元件。
+    - `ndjsonSafeStringify.ts`：CLI 子系統中的 `ndjsonSafeStringify` 模組，負責該主題下的具體實現。
+    - `print.ts`：CLI 子系統中的 `print` 模組，負責該主題下的具體實現。
+    - `remoteIO.ts`：處理CLI 子系統中的遠端連線、橋接或跨端同步邏輯。
+    - `structuredIO.ts`：CLI 子系統中的 `structuredIO` 模組，負責該主題下的具體實現。
+    - `transports/`：CLI 傳輸層與事件上傳通道。
+      - `ccrClient.ts`：實現`transports` CLI 模組對外部系統的用戶端封裝。
+      - `HybridTransport.ts`：實現`transports` CLI 模組的傳輸層。
+      - `SerialBatchEventUploader.ts`：負責`transports` CLI 模組的載入、發現或延遲初始化。
+      - `SSETransport.ts`：實現`transports` CLI 模組的傳輸層。
+      - `transportUtils.ts`：提供`transports` CLI 模組的輔助函式與通用邏輯。
+      - `WebSocketTransport.ts`：實現`transports` CLI 模組的傳輸層。
+      - `WorkerStateUploader.ts`：負責`transports` CLI 模組的載入、發現或延遲初始化。
+    - `update.ts`：負責CLI 子系統的更新流程。
+  - `commands/`：Slash/CLI 命令實現與命令入口集合。
+    - `add-dir/`：`add-dir` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `add-dir.tsx`：渲染`add-dir` 命令中的 `add-dir` 元件。
+      - `index.ts`：匯出`add-dir` 命令的公共入口。
+      - `validation.ts`：負責`add-dir` 命令的驗證與約束檢查。
+    - `advisor.ts`：命令系統中的 `advisor` 模組，負責該主題下的具體實現。
+    - `agents/`：`agents` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `agents.tsx`：渲染`agents` 命令中的 `agents` 元件。
+      - `index.ts`：匯出`agents` 命令的公共入口。
+    - `ant-trace/`：`ant-trace` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`ant-trace` 命令的公共入口。
+    - `autofix-pr/`：`autofix-pr` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`autofix-pr` 命令的公共入口。
+    - `backfill-sessions/`：`backfill-sessions` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`backfill-sessions` 命令的公共入口。
+    - `branch/`：`branch` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `branch.ts`：`branch` 命令中的 `branch` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`branch` 命令的公共入口。
+    - `break-cache/`：`break-cache` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`break-cache` 命令的公共入口。
+    - `bridge/`：`bridge` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `bridge.tsx`：處理`bridge` 命令中的遠端連線、橋接或跨端同步邏輯。
+      - `index.ts`：匯出`bridge` 命令的公共入口。
+    - `bridge-kick.ts`：處理命令系統中的遠端連線、橋接或跨端同步邏輯。
+    - `brief.ts`：命令系統中的 `brief` 模組，負責該主題下的具體實現。
+    - `btw/`：`btw` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `btw.tsx`：渲染`btw` 命令中的 `btw` 元件。
+      - `index.ts`：匯出`btw` 命令的公共入口。
+    - `bughunter/`：`bughunter` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`bughunter` 命令的公共入口。
+    - `chrome/`：`chrome` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `chrome.tsx`：渲染`chrome` 命令中的 `chrome` 元件。
+      - `index.ts`：匯出`chrome` 命令的公共入口。
+    - `clear/`：`clear` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `caches.ts`：`clear` 命令中的 `caches` 模組，負責該主題下的具體實現。
+      - `clear.ts`：`clear` 命令中的 `clear` 模組，負責該主題下的具體實現。
+      - `conversation.ts`：`clear` 命令中的 `conversation` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`clear` 命令的公共入口。
+    - `color/`：`color` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `color.ts`：`color` 命令中的 `color` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`color` 命令的公共入口。
+    - `commit-push-pr.ts`：命令系統中的 `commit-push-pr` 模組，負責該主題下的具體實現。
+    - `commit.ts`：命令系統中的 `commit` 模組，負責該主題下的具體實現。
+    - `compact/`：`compact` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `compact.ts`：處理`compact` 命令中的 compact 壓縮與清理邏輯。
+      - `index.ts`：匯出`compact` 命令的公共入口。
+    - `config/`：`config` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `config.tsx`：定義`config` 命令的設定項與預設值。
+      - `index.ts`：匯出`config` 命令的公共入口。
+    - `context/`：`context` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `context-noninteractive.ts`：`context` 命令中的 `context-noninteractive` 模組，負責該主題下的具體實現。
+      - `context.tsx`：渲染`context` 命令中的 `context` 元件。
+      - `index.ts`：匯出`context` 命令的公共入口。
+    - `copy/`：`copy` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `copy.tsx`：渲染`copy` 命令中的 `copy` 元件。
+      - `index.ts`：匯出`copy` 命令的公共入口。
+    - `cost/`：`cost` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `cost.ts`：`cost` 命令中的 `cost` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`cost` 命令的公共入口。
+    - `createMovedToPluginCommand.ts`：負責命令系統的建立與裝配邏輯。
+    - `ctx_viz/`：`ctx_viz` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`ctx_viz` 命令的公共入口。
+    - `debug-tool-call/`：`debug-tool-call` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`debug-tool-call` 命令的公共入口。
+    - `desktop/`：`desktop` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `desktop.tsx`：渲染`desktop` 命令中的 `desktop` 元件。
+      - `index.ts`：匯出`desktop` 命令的公共入口。
+    - `diff/`：`diff` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `diff.tsx`：處理`diff` 命令中的 diff 計算、展示或格式化。
+      - `index.ts`：匯出`diff` 命令的公共入口。
+    - `doctor/`：`doctor` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `doctor.tsx`：渲染`doctor` 命令中的 `doctor` 元件。
+      - `index.ts`：匯出`doctor` 命令的公共入口。
+    - `effort/`：`effort` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `effort.tsx`：渲染`effort` 命令中的 `effort` 元件。
+      - `index.ts`：匯出`effort` 命令的公共入口。
+    - `env/`：`env` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`env` 命令的公共入口。
+    - `exit/`：`exit` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `exit.tsx`：渲染`exit` 命令中的 `exit` 元件。
+      - `index.ts`：匯出`exit` 命令的公共入口。
+    - `export/`：`export` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `export.tsx`：渲染`export` 命令中的 `export` 元件。
+      - `index.ts`：匯出`export` 命令的公共入口。
+    - `extra-usage/`：`extra-usage` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `extra-usage-core.ts`：`extra-usage` 命令中的 `extra-usage-core` 模組，負責該主題下的具體實現。
+      - `extra-usage-noninteractive.ts`：`extra-usage` 命令中的 `extra-usage-noninteractive` 模組，負責該主題下的具體實現。
+      - `extra-usage.tsx`：渲染`extra-usage` 命令中的 `extra-usage` 元件。
+      - `index.ts`：匯出`extra-usage` 命令的公共入口。
+    - `fast/`：`fast` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `fast.tsx`：渲染`fast` 命令中的 `fast` 元件。
+      - `index.ts`：匯出`fast` 命令的公共入口。
+    - `feedback/`：`feedback` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `feedback.tsx`：渲染`feedback` 命令中的 `feedback` 元件。
+      - `index.ts`：匯出`feedback` 命令的公共入口。
+    - `files/`：`files` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `files.ts`：`files` 命令中的 `files` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`files` 命令的公共入口。
+    - `good-claude/`：`good-claude` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`good-claude` 命令的公共入口。
+    - `heapdump/`：`heapdump` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `heapdump.ts`：`heapdump` 命令中的 `heapdump` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`heapdump` 命令的公共入口。
+    - `help/`：`help` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `help.tsx`：渲染`help` 命令中的 `help` 元件。
+      - `index.ts`：匯出`help` 命令的公共入口。
+    - `hooks/`：`hooks` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `hooks.tsx`：實現`hooks` 命令相關的 hook 或 hook 輔助。
+      - `index.ts`：匯出`hooks` 命令的公共入口。
+    - `ide/`：`ide` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `ide.tsx`：渲染`ide` 命令中的 `ide` 元件。
+      - `index.ts`：匯出`ide` 命令的公共入口。
+    - `init-verifiers.ts`：命令系統中的 `init-verifiers` 模組，負責該主題下的具體實現。
+    - `init.ts`：命令系統中的 `init` 模組，負責該主題下的具體實現。
+    - `insights.ts`：命令系統中的 `insights` 模組，負責該主題下的具體實現。
+    - `install-github-app/`：`install-github-app` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `ApiKeyStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `CheckExistingSecretStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `CheckGitHubStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `ChooseRepoStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `CreatingStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `ErrorStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `ExistingWorkflowStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `index.ts`：匯出`install-github-app` 命令的公共入口。
+      - `install-github-app.tsx`：處理`install-github-app` 命令中的 Git 整合邏輯。
+      - `InstallAppStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `OAuthFlowStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `setupGitHubActions.ts`：處理`install-github-app` 命令中的 Git 整合邏輯。
+      - `SuccessStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+      - `WarningsStep.tsx`：實現`install-github-app` 命令中的單個步驟。
+    - `install-slack-app/`：`install-slack-app` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`install-slack-app` 命令的公共入口。
+      - `install-slack-app.ts`：`install-slack-app` 命令中的 `install-slack-app` 模組，負責該主題下的具體實現。
+    - `install.tsx`：渲染命令系統中的 `install` 元件。
+    - `issue/`：`issue` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`issue` 命令的公共入口。
+    - `keybindings/`：`keybindings` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`keybindings` 命令的公共入口。
+      - `keybindings.ts`：`keybindings` 命令中的 `keybindings` 模組，負責該主題下的具體實現。
+    - `login/`：`login` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`login` 命令的公共入口。
+      - `login.tsx`：渲染`login` 命令中的 `login` 元件。
+    - `logout/`：`logout` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`logout` 命令的公共入口。
+      - `logout.tsx`：渲染`logout` 命令中的 `logout` 元件。
+    - `mcp/`：`mcp` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `addCommand.ts`：`mcp` 命令中的 `addCommand` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`mcp` 命令的公共入口。
+      - `mcp.tsx`：處理`mcp` 命令中的 MCP 整合邏輯。
+      - `xaaIdpCommand.ts`：`mcp` 命令中的 `xaaIdpCommand` 模組，負責該主題下的具體實現。
+    - `memory/`：`memory` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`memory` 命令的公共入口。
+      - `memory.tsx`：處理`memory` 命令中的 memory 讀取、寫入或同步邏輯。
+    - `mobile/`：`mobile` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`mobile` 命令的公共入口。
+      - `mobile.tsx`：渲染`mobile` 命令中的 `mobile` 元件。
+    - `mock-limits/`：`mock-limits` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`mock-limits` 命令的公共入口。
+    - `model/`：`model` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`model` 命令的公共入口。
+      - `model.tsx`：處理`model` 命令中的模型選擇、模型能力或模型映射。
+    - `oauth-refresh/`：`oauth-refresh` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`oauth-refresh` 命令的公共入口。
+    - `onboarding/`：`onboarding` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`onboarding` 命令的公共入口。
+    - `output-style/`：`output-style` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`output-style` 命令的公共入口。
+      - `output-style.tsx`：處理`output-style` 命令中的輸出格式化或輸出落盤邏輯。
+    - `passes/`：`passes` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`passes` 命令的公共入口。
+      - `passes.tsx`：渲染`passes` 命令中的 `passes` 元件。
+    - `perf-issue/`：`perf-issue` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`perf-issue` 命令的公共入口。
+    - `permissions/`：`permissions` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`permissions` 命令的公共入口。
+      - `permissions.tsx`：處理`permissions` 命令中的權限決策、說明或橋接邏輯。
+    - `plan/`：`plan` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`plan` 命令的公共入口。
+      - `plan.tsx`：渲染`plan` 命令中的 `plan` 元件。
+    - `plugin/`：`plugin` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `AddMarketplace.tsx`：渲染`plugin` 命令中的 `AddMarketplace` 元件。
+      - `BrowseMarketplace.tsx`：渲染`plugin` 命令中的 `BrowseMarketplace` 元件。
+      - `DiscoverPlugins.tsx`：處理`plugin` 命令中的外掛載入、管理或驗證邏輯。
+      - `index.tsx`：匯出`plugin` 命令的公共入口。
+      - `ManageMarketplaces.tsx`：渲染`plugin` 命令中的 `ManageMarketplaces` 元件。
+      - `ManagePlugins.tsx`：處理`plugin` 命令中的外掛載入、管理或驗證邏輯。
+      - `parseArgs.ts`：負責`plugin` 命令的解析邏輯。
+      - `plugin.tsx`：處理`plugin` 命令中的外掛載入、管理或驗證邏輯。
+      - `pluginDetailsHelpers.tsx`：提供`plugin` 命令的輔助函式與通用邏輯。
+      - `PluginErrors.tsx`：處理`plugin` 命令中的外掛載入、管理或驗證邏輯。
+      - `PluginOptionsDialog.tsx`：實現`plugin` 命令中的 `PluginOptionsDialog` 對話方塊。
+      - `PluginOptionsFlow.tsx`：編排`plugin` 命令中的流程控制。
+      - `PluginSettings.tsx`：處理`plugin` 命令中的外掛載入、管理或驗證邏輯。
+      - `PluginTrustWarning.tsx`：給出`plugin` 命令中的告警或風險提示。
+      - `UnifiedInstalledCell.tsx`：渲染`plugin` 命令中的行級或條目級 UI。
+      - `usePagination.ts`：提供`plugin` 命令相關的 React Hook。
+      - `ValidatePlugin.tsx`：負責`plugin` 命令的驗證與約束檢查。
+    - `pr_comments/`：`pr_comments` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`pr_comments` 命令的公共入口。
+    - `privacy-settings/`：`privacy-settings` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`privacy-settings` 命令的公共入口。
+      - `privacy-settings.tsx`：渲染`privacy-settings` 命令中的 `privacy-settings` 元件。
+    - `rate-limit-options/`：`rate-limit-options` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`rate-limit-options` 命令的公共入口。
+      - `rate-limit-options.tsx`：渲染`rate-limit-options` 命令中的 `rate-limit-options` 元件。
+    - `release-notes/`：`release-notes` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`release-notes` 命令的公共入口。
+      - `release-notes.ts`：`release-notes` 命令中的 `release-notes` 模組，負責該主題下的具體實現。
+    - `reload-plugins/`：`reload-plugins` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`reload-plugins` 命令的公共入口。
+      - `reload-plugins.ts`：處理`reload-plugins` 命令中的外掛載入、管理或驗證邏輯。
+    - `remote-env/`：`remote-env` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`remote-env` 命令的公共入口。
+      - `remote-env.tsx`：處理`remote-env` 命令中的遠端連線、橋接或跨端同步邏輯。
+    - `remote-setup/`：`remote-setup` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `api.ts`：`remote-setup` 命令中的 `api` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`remote-setup` 命令的公共入口。
+      - `remote-setup.tsx`：處理`remote-setup` 命令中的遠端連線、橋接或跨端同步邏輯。
+    - `rename/`：`rename` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `generateSessionName.ts`：處理`rename` 命令中的會話狀態、會話資料或會話同步。
+      - `index.ts`：匯出`rename` 命令的公共入口。
+      - `rename.ts`：`rename` 命令中的 `rename` 模組，負責該主題下的具體實現。
+    - `reset-limits/`：`reset-limits` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`reset-limits` 命令的公共入口。
+    - `resume/`：`resume` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`resume` 命令的公共入口。
+      - `resume.tsx`：渲染`resume` 命令中的 `resume` 元件。
+    - `review/`：`review` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `reviewRemote.ts`：處理`review` 命令中的遠端連線、橋接或跨端同步邏輯。
+      - `ultrareviewCommand.tsx`：渲染`review` 命令中的 `ultrareviewCommand` 元件。
+      - `ultrareviewEnabled.ts`：`review` 命令中的 `ultrareviewEnabled` 模組，負責該主題下的具體實現。
+      - `UltrareviewOverageDialog.tsx`：實現`review` 命令中的 `UltrareviewOverageDialog` 對話方塊。
+    - `review.ts`：命令系統中的 `review` 模組，負責該主題下的具體實現。
+    - `rewind/`：`rewind` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`rewind` 命令的公共入口。
+      - `rewind.ts`：`rewind` 命令中的 `rewind` 模組，負責該主題下的具體實現。
+    - `sandbox-toggle/`：`sandbox-toggle` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`sandbox-toggle` 命令的公共入口。
+      - `sandbox-toggle.tsx`：渲染`sandbox-toggle` 命令中的 `sandbox-toggle` 元件。
+    - `security-review.ts`：命令系統中的 `security-review` 模組，負責該主題下的具體實現。
+    - `session/`：`session` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`session` 命令的公共入口。
+      - `session.tsx`：處理`session` 命令中的會話狀態、會話資料或會話同步。
+    - `share/`：`share` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`share` 命令的公共入口。
+    - `skills/`：`skills` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`skills` 命令的公共入口。
+      - `skills.tsx`：渲染`skills` 命令中的 `skills` 元件。
+    - `stats/`：`stats` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`stats` 命令的公共入口。
+      - `stats.tsx`：渲染`stats` 命令中的 `stats` 元件。
+    - `status/`：`status` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`status` 命令的公共入口。
+      - `status.tsx`：計算、展示或同步`status` 命令狀態。
+    - `statusline.tsx`：計算、展示或同步命令系統狀態。
+    - `stickers/`：`stickers` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`stickers` 命令的公共入口。
+      - `stickers.ts`：`stickers` 命令中的 `stickers` 模組，負責該主題下的具體實現。
+    - `summary/`：`summary` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`summary` 命令的公共入口。
+    - `tag/`：`tag` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`tag` 命令的公共入口。
+      - `tag.tsx`：渲染`tag` 命令中的 `tag` 元件。
+    - `tasks/`：`tasks` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`tasks` 命令的公共入口。
+      - `tasks.tsx`：處理`tasks` 命令中的任務裝配、狀態或輸出邏輯。
+    - `teleport/`：`teleport` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.js`：匯出`teleport` 命令的公共入口。
+    - `terminalSetup/`：`terminalSetup` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`terminalSetup` 命令的公共入口。
+      - `terminalSetup.tsx`：渲染`terminalSetup` 命令中的 `terminalSetup` 元件。
+    - `theme/`：`theme` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`theme` 命令的公共入口。
+      - `theme.tsx`：處理`theme` 命令中的主題、配色或外觀設定。
+    - `thinkback/`：`thinkback` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`thinkback` 命令的公共入口。
+      - `thinkback.tsx`：渲染`thinkback` 命令中的 `thinkback` 元件。
+    - `thinkback-play/`：`thinkback-play` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`thinkback-play` 命令的公共入口。
+      - `thinkback-play.ts`：`thinkback-play` 命令中的 `thinkback-play` 模組，負責該主題下的具體實現。
+    - `ultraplan.tsx`：渲染命令系統中的 `ultraplan` 元件。
+    - `upgrade/`：`upgrade` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`upgrade` 命令的公共入口。
+      - `upgrade.tsx`：渲染`upgrade` 命令中的 `upgrade` 元件。
+    - `usage/`：`usage` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`usage` 命令的公共入口。
+      - `usage.tsx`：渲染`usage` 命令中的 `usage` 元件。
+    - `version.ts`：命令系統中的 `version` 模組，負責該主題下的具體實現。
+    - `vim/`：`vim` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`vim` 命令的公共入口。
+      - `vim.ts`：`vim` 命令中的 `vim` 模組，負責該主題下的具體實現。
+    - `voice/`：`voice` 命令目錄，包含命令入口、互動介面和輔助邏輯。
+      - `index.ts`：匯出`voice` 命令的公共入口。
+      - `voice.ts`：`voice` 命令中的 `voice` 模組，負責該主題下的具體實現。
+  - `commands.ts`：命令註冊總表，彙總 slash/CLI 命令及其後設資料。
+  - `components/`：Ink/React 終端 UI 元件體系。
+    - `AgentProgressLine.tsx`：渲染工作臺 UI中的 `AgentProgressLine` 元件。
+    - `agents/`：agent 列表、詳情、編輯與建立元件。
+      - `AgentDetail.tsx`：渲染agent 管理元件中的 `AgentDetail` 元件。
+      - `AgentEditor.tsx`：渲染agent 管理元件中的 `AgentEditor` 元件。
+      - `agentFileUtils.ts`：提供agent 管理元件的輔助函式與通用邏輯。
+      - `AgentNavigationFooter.tsx`：渲染agent 管理元件中的 `AgentNavigationFooter` 元件。
+      - `AgentsList.tsx`：渲染agent 管理元件中的 `AgentsList` 列表。
+      - `AgentsMenu.tsx`：實現agent 管理元件中的 `AgentsMenu` 選單或面板。
+      - `ColorPicker.tsx`：實現agent 管理元件中的選擇器元件。
+      - `generateAgent.ts`：agent 管理元件中的 `generateAgent` 模組，負責該主題下的具體實現。
+      - `ModelSelector.tsx`：實現agent 管理元件中的選擇器元件。
+      - `new-agent-creation/`：`new-agent-creation` 子目錄。
+        - `CreateAgentWizard.tsx`：負責agent 管理元件的建立與裝配邏輯。
+        - `wizard-steps/`：`wizard-steps` 子目錄。
+          - `ColorStep.tsx`：實現agent 管理元件中的單個步驟。
+          - `ConfirmStep.tsx`：實現agent 管理元件中的單個步驟。
+          - `ConfirmStepWrapper.tsx`：封裝agent 管理元件的外層邊界或包裝邏輯。
+          - `DescriptionStep.tsx`：實現agent 管理元件中的單個步驟。
+          - `GenerateStep.tsx`：實現agent 管理元件中的單個步驟。
+          - `LocationStep.tsx`：實現agent 管理元件中的單個步驟。
+          - `MemoryStep.tsx`：實現agent 管理元件中的單個步驟。
+          - `MethodStep.tsx`：實現agent 管理元件中的單個步驟。
+          - `ModelStep.tsx`：實現agent 管理元件中的單個步驟。
+          - `PromptStep.tsx`：定義agent 管理元件的提示詞、模板或引導文案。
+          - `ToolsStep.tsx`：實現agent 管理元件中的單個步驟。
+          - `TypeStep.tsx`：實現agent 管理元件中的單個步驟。
+      - `ToolSelector.tsx`：實現agent 管理元件中的選擇器元件。
+      - `types.ts`：定義agent 管理元件使用的型別、介面或結構。
+      - `utils.ts`：提供agent 管理元件的輔助函式與通用邏輯。
+      - `validateAgent.ts`：負責agent 管理元件的驗證與約束檢查。
+    - `App.tsx`：渲染工作臺 UI中的 `App` 元件。
+    - `ApproveApiKey.tsx`：渲染工作臺 UI中的 `ApproveApiKey` 元件。
+    - `AutoModeOptInDialog.tsx`：實現工作臺 UI中的 `AutoModeOptInDialog` 對話方塊。
+    - `AutoUpdater.tsx`：負責工作臺 UI的更新流程。
+    - `AutoUpdaterWrapper.tsx`：封裝工作臺 UI的外層邊界或包裝邏輯。
+    - `AwsAuthStatusBox.tsx`：計算、展示或同步工作臺 UI狀態。
+    - `BaseTextInput.tsx`：渲染工作臺 UI中的 `BaseTextInput` 元件。
+    - `BashModeProgress.tsx`：處理工作臺 UI中的 shell 執行、解析或安全約束。
+    - `BridgeDialog.tsx`：實現工作臺 UI中的 `BridgeDialog` 對話方塊。
+    - `BypassPermissionsModeDialog.tsx`：實現工作臺 UI中的 `BypassPermissionsModeDialog` 對話方塊。
+    - `ChannelDowngradeDialog.tsx`：實現工作臺 UI中的 `ChannelDowngradeDialog` 對話方塊。
+    - `ClaudeCodeHint/`：Claude Code 提示與提示選單元件。
+      - `PluginHintMenu.tsx`：實現`ClaudeCodeHint` 元件中的 `PluginHintMenu` 選單或面板。
+    - `ClaudeInChromeOnboarding.tsx`：渲染工作臺 UI中的 `ClaudeInChromeOnboarding` 元件。
+    - `ClaudeMdExternalIncludesDialog.tsx`：實現工作臺 UI中的 `ClaudeMdExternalIncludesDialog` 對話方塊。
+    - `ClickableImageRef.tsx`：渲染工作臺 UI中的 `ClickableImageRef` 元件。
+    - `CompactSummary.tsx`：處理工作臺 UI中的 compact 壓縮與清理邏輯。
+    - `ConfigurableShortcutHint.tsx`：渲染工作臺 UI中的 `ConfigurableShortcutHint` 元件。
+    - `ConsoleOAuthFlow.tsx`：編排工作臺 UI中的流程控制。
+    - `ContextSuggestions.tsx`：渲染工作臺 UI中的 `ContextSuggestions` 元件。
+    - `ContextVisualization.tsx`：渲染工作臺 UI中的 `ContextVisualization` 元件。
+    - `CoordinatorAgentStatus.tsx`：計算、展示或同步工作臺 UI狀態。
+    - `CostThresholdDialog.tsx`：實現工作臺 UI中的 `CostThresholdDialog` 對話方塊。
+    - `CtrlOToExpand.tsx`：渲染工作臺 UI中的 `CtrlOToExpand` 元件。
+    - `CustomSelect/`：自定義選擇器基礎元件。
+      - `index.ts`：匯出`CustomSelect` 元件的公共入口。
+      - `option-map.ts`：`CustomSelect` 元件中的 `option-map` 模組，負責該主題下的具體實現。
+      - `select-input-option.tsx`：渲染`CustomSelect` 元件中的 `select-input-option` 元件。
+      - `select-option.tsx`：渲染`CustomSelect` 元件中的 `select-option` 元件。
+      - `select.tsx`：渲染`CustomSelect` 元件中的 `select` 元件。
+      - `SelectMulti.tsx`：渲染`CustomSelect` 元件中的 `SelectMulti` 元件。
+      - `use-multi-select-state.ts`：維護`CustomSelect` 元件相關狀態。
+      - `use-select-input.ts`：`CustomSelect` 元件中的 `use-select-input` 模組，負責該主題下的具體實現。
+      - `use-select-navigation.ts`：`CustomSelect` 元件中的 `use-select-navigation` 模組，負責該主題下的具體實現。
+      - `use-select-state.ts`：維護`CustomSelect` 元件相關狀態。
+    - `design-system/`：終端設計系統基礎元件。
+      - `Byline.tsx`：渲染設計系統元件中的 `Byline` 元件。
+      - `color.ts`：設計系統元件中的 `color` 模組，負責該主題下的具體實現。
+      - `Dialog.tsx`：實現設計系統元件中的 `Dialog` 對話方塊。
+      - `Divider.tsx`：渲染設計系統元件中的 `Divider` 元件。
+      - `FuzzyPicker.tsx`：實現設計系統元件中的選擇器元件。
+      - `KeyboardShortcutHint.tsx`：渲染設計系統元件中的 `KeyboardShortcutHint` 元件。
+      - `ListItem.tsx`：渲染設計系統元件中的行級或條目級 UI。
+      - `LoadingState.tsx`：維護設計系統元件相關狀態。
+      - `Pane.tsx`：渲染設計系統元件中的 `Pane` 元件。
+      - `ProgressBar.tsx`：渲染設計系統元件中的 `ProgressBar` 元件。
+      - `Ratchet.tsx`：渲染設計系統元件中的 `Ratchet` 元件。
+      - `StatusIcon.tsx`：計算、展示或同步設計系統元件狀態。
+      - `Tabs.tsx`：渲染設計系統元件中的 `Tabs` 元件。
+      - `ThemedBox.tsx`：處理設計系統元件中的主題、配色或外觀設定。
+      - `ThemedText.tsx`：處理設計系統元件中的主題、配色或外觀設定。
+      - `ThemeProvider.tsx`：提供設計系統元件的 provider 實現。
+    - `DesktopHandoff.tsx`：渲染工作臺 UI中的 `DesktopHandoff` 元件。
+    - `DesktopUpsell/`：桌面端導流/升級提示元件。
+      - `DesktopUpsellStartup.tsx`：渲染`DesktopUpsell` 元件中的 `DesktopUpsellStartup` 元件。
+    - `DevBar.tsx`：渲染工作臺 UI中的 `DevBar` 元件。
+    - `DevChannelsDialog.tsx`：實現工作臺 UI中的 `DevChannelsDialog` 對話方塊。
+    - `DiagnosticsDisplay.tsx`：渲染工作臺 UI中的 `DiagnosticsDisplay` 元件。
+    - `diff/`：diff 明細和檔案列表元件。
+      - `DiffDetailView.tsx`：渲染`diff` 元件中的 `DiffDetailView` 檢視。
+      - `DiffDialog.tsx`：實現`diff` 元件中的 `DiffDialog` 對話方塊。
+      - `DiffFileList.tsx`：渲染`diff` 元件中的 `DiffFileList` 列表。
+    - `EffortCallout.tsx`：渲染工作臺 UI中的 `EffortCallout` 元件。
+    - `EffortIndicator.ts`：展示工作臺 UI中的狀態指示資訊。
+    - `ExitFlow.tsx`：編排工作臺 UI中的流程控制。
+    - `ExportDialog.tsx`：實現工作臺 UI中的 `ExportDialog` 對話方塊。
+    - `FallbackToolUseErrorMessage.tsx`：渲染工作臺 UI中的訊息節點。
+    - `FallbackToolUseRejectedMessage.tsx`：渲染工作臺 UI中的訊息節點。
+    - `FastIcon.tsx`：渲染工作臺 UI中的 `FastIcon` 元件。
+    - `Feedback.tsx`：渲染工作臺 UI中的 `Feedback` 元件。
+    - `FeedbackSurvey/`：反饋問卷與分享調查元件。
+      - `FeedbackSurvey.tsx`：渲染`FeedbackSurvey` 元件中的 `FeedbackSurvey` 元件。
+      - `FeedbackSurveyView.tsx`：渲染`FeedbackSurvey` 元件中的 `FeedbackSurveyView` 檢視。
+      - `submitTranscriptShare.ts`：`FeedbackSurvey` 元件中的 `submitTranscriptShare` 模組，負責該主題下的具體實現。
+      - `TranscriptSharePrompt.tsx`：定義`FeedbackSurvey` 元件的提示詞、模板或引導文案。
+      - `useDebouncedDigitInput.ts`：提供`FeedbackSurvey` 元件相關的 React Hook。
+      - `useFeedbackSurvey.tsx`：提供`FeedbackSurvey` 元件相關的 React Hook。
+      - `useMemorySurvey.tsx`：提供`FeedbackSurvey` 元件相關的 React Hook。
+      - `usePostCompactSurvey.tsx`：提供`FeedbackSurvey` 元件相關的 React Hook。
+      - `useSurveyState.tsx`：維護`FeedbackSurvey` 元件相關狀態。
+    - `FileEditToolDiff.tsx`：處理工作臺 UI中的 diff 計算、展示或格式化。
+    - `FileEditToolUpdatedMessage.tsx`：渲染工作臺 UI中的訊息節點。
+    - `FileEditToolUseRejectedMessage.tsx`：渲染工作臺 UI中的訊息節點。
+    - `FilePathLink.tsx`：渲染工作臺 UI中的 `FilePathLink` 元件。
+    - `FullscreenLayout.tsx`：渲染工作臺 UI中的 `FullscreenLayout` 元件。
+    - `GlobalSearchDialog.tsx`：實現工作臺 UI中的 `GlobalSearchDialog` 對話方塊。
+    - `grove/`：合規/隱私/政策相關 notice 元件。
+      - `Grove.tsx`：渲染`grove` 元件中的 `Grove` 元件。
+    - `HelpV2/`：幫助頁與幫助內容展示元件。
+      - `Commands.tsx`：渲染`HelpV2` 元件中的 `Commands` 元件。
+      - `General.tsx`：渲染`HelpV2` 元件中的 `General` 元件。
+      - `HelpV2.tsx`：渲染`HelpV2` 元件中的 `HelpV2` 元件。
+    - `HighlightedCode/`：程式碼高亮渲染元件。
+      - `Fallback.tsx`：渲染`HighlightedCode` 元件中的 `Fallback` 元件。
+    - `HighlightedCode.tsx`：渲染工作臺 UI中的 `HighlightedCode` 元件。
+    - `HistorySearchDialog.tsx`：實現工作臺 UI中的 `HistorySearchDialog` 對話方塊。
+    - `hooks/`：hooks 配置檢視與選擇元件。
+      - `HooksConfigMenu.tsx`：實現hooks 元件中的 `HooksConfigMenu` 選單或面板。
+      - `PromptDialog.tsx`：實現hooks 元件中的 `PromptDialog` 對話方塊。
+      - `SelectEventMode.tsx`：定義hooks 元件中的模式列舉或模式切換邏輯。
+      - `SelectHookMode.tsx`：定義hooks 元件中的模式列舉或模式切換邏輯。
+      - `SelectMatcherMode.tsx`：定義hooks 元件中的模式列舉或模式切換邏輯。
+      - `ViewHookMode.tsx`：定義hooks 元件中的模式列舉或模式切換邏輯。
+    - `IdeAutoConnectDialog.tsx`：實現工作臺 UI中的 `IdeAutoConnectDialog` 對話方塊。
+    - `IdeOnboardingDialog.tsx`：實現工作臺 UI中的 `IdeOnboardingDialog` 對話方塊。
+    - `IdeStatusIndicator.tsx`：展示工作臺 UI中的狀態指示資訊。
+    - `IdleReturnDialog.tsx`：實現工作臺 UI中的 `IdleReturnDialog` 對話方塊。
+    - `InterruptedByUser.tsx`：渲染工作臺 UI中的 `InterruptedByUser` 元件。
+    - `InvalidConfigDialog.tsx`：實現工作臺 UI中的 `InvalidConfigDialog` 對話方塊。
+    - `InvalidSettingsDialog.tsx`：實現工作臺 UI中的 `InvalidSettingsDialog` 對話方塊。
+    - `KeybindingWarnings.tsx`：渲染工作臺 UI中的 `KeybindingWarnings` 元件。
+    - `LanguagePicker.tsx`：實現工作臺 UI中的選擇器元件。
+    - `LogoV2/`：歡迎頭圖、品牌資訊與 notice 元件。
+      - `AnimatedAsterisk.tsx`：渲染`LogoV2` 元件中的 `AnimatedAsterisk` 元件。
+      - `AnimatedClawd.tsx`：渲染`LogoV2` 元件中的 `AnimatedClawd` 元件。
+      - `ChannelsNotice.tsx`：渲染`LogoV2` 元件中的 `ChannelsNotice` 元件。
+      - `Clawd.tsx`：渲染`LogoV2` 元件中的 `Clawd` 元件。
+      - `CondensedLogo.tsx`：渲染`LogoV2` 元件中的 `CondensedLogo` 元件。
+      - `EmergencyTip.tsx`：渲染`LogoV2` 元件中的 `EmergencyTip` 元件。
+      - `Feed.tsx`：渲染`LogoV2` 元件中的 `Feed` 元件。
+      - `FeedColumn.tsx`：渲染`LogoV2` 元件中的 `FeedColumn` 元件。
+      - `feedConfigs.tsx`：渲染`LogoV2` 元件中的 `feedConfigs` 元件。
+      - `GuestPassesUpsell.tsx`：渲染`LogoV2` 元件中的 `GuestPassesUpsell` 元件。
+      - `LogoV2.tsx`：渲染`LogoV2` 元件中的 `LogoV2` 元件。
+      - `Opus1mMergeNotice.tsx`：渲染`LogoV2` 元件中的 `Opus1mMergeNotice` 元件。
+      - `OverageCreditUpsell.tsx`：渲染`LogoV2` 元件中的 `OverageCreditUpsell` 元件。
+      - `VoiceModeNotice.tsx`：渲染`LogoV2` 元件中的 `VoiceModeNotice` 元件。
+      - `WelcomeV2.tsx`：渲染`LogoV2` 元件中的 `WelcomeV2` 元件。
+    - `LogSelector.tsx`：實現工作臺 UI中的選擇器元件。
+    - `LspRecommendation/`：LSP 推薦與提示元件。
+      - `LspRecommendationMenu.tsx`：實現`LspRecommendation` 元件中的 `LspRecommendationMenu` 選單或面板。
+    - `ManagedSettingsSecurityDialog/`：託管設定安全確認元件。
+      - `ManagedSettingsSecurityDialog.tsx`：實現`ManagedSettingsSecurityDialog` 元件中的 `ManagedSettingsSecurityDialog` 對話方塊。
+      - `utils.ts`：提供`ManagedSettingsSecurityDialog` 元件的輔助函式與通用邏輯。
+    - `Markdown.tsx`：渲染工作臺 UI中的 `Markdown` 元件。
+    - `MarkdownTable.tsx`：渲染工作臺 UI中的 `MarkdownTable` 元件。
+    - `mcp/`：MCP 服務、工具與連線管理元件。
+      - `CapabilitiesSection.tsx`：渲染MCP 元件中的 `CapabilitiesSection` 元件。
+      - `ElicitationDialog.tsx`：實現MCP 元件中的 `ElicitationDialog` 對話方塊。
+      - `index.ts`：匯出MCP 元件的公共入口。
+      - `MCPAgentServerMenu.tsx`：實現MCP 元件中的 `MCPAgentServerMenu` 選單或面板。
+      - `MCPListPanel.tsx`：處理MCP 元件中的 MCP 整合邏輯。
+      - `McpParsingWarnings.tsx`：處理MCP 元件中的 MCP 整合邏輯。
+      - `MCPReconnect.tsx`：處理MCP 元件中的 MCP 整合邏輯。
+      - `MCPRemoteServerMenu.tsx`：實現MCP 元件中的 `MCPRemoteServerMenu` 選單或面板。
+      - `MCPSettings.tsx`：處理MCP 元件中的 MCP 整合邏輯。
+      - `MCPStdioServerMenu.tsx`：實現MCP 元件中的 `MCPStdioServerMenu` 選單或面板。
+      - `MCPToolDetailView.tsx`：渲染MCP 元件中的 `MCPToolDetailView` 檢視。
+      - `MCPToolListView.tsx`：渲染MCP 元件中的 `MCPToolListView` 檢視。
+      - `utils/`：`utils` 子目錄。
+        - `reconnectHelpers.tsx`：提供MCP 元件的輔助函式與通用邏輯。
+    - `MCPServerApprovalDialog.tsx`：實現工作臺 UI中的 `MCPServerApprovalDialog` 對話方塊。
+    - `MCPServerDesktopImportDialog.tsx`：實現工作臺 UI中的 `MCPServerDesktopImportDialog` 對話方塊。
+    - `MCPServerDialogCopy.tsx`：處理工作臺 UI中的 MCP 整合邏輯。
+    - `MCPServerMultiselectDialog.tsx`：實現工作臺 UI中的 `MCPServerMultiselectDialog` 對話方塊。
+    - `memory/`：memory 檔案選擇和 memory 通知元件。
+      - `MemoryFileSelector.tsx`：實現memory 元件中的選擇器元件。
+      - `MemoryUpdateNotification.tsx`：處理memory 元件中的通知或提示。
+    - `MemoryUsageIndicator.tsx`：展示工作臺 UI中的狀態指示資訊。
+    - `Message.tsx`：渲染工作臺 UI中的訊息節點。
+    - `messageActions.tsx`：處理工作臺 UI中的訊息構造、映射或渲染。
+    - `MessageModel.tsx`：處理工作臺 UI中的訊息構造、映射或渲染。
+    - `MessageResponse.tsx`：處理工作臺 UI中的訊息構造、映射或渲染。
+    - `MessageRow.tsx`：渲染工作臺 UI中的行級或條目級 UI。
+    - `messages/`：訊息渲染葉子元件。
+      - `AdvisorMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `AssistantRedactedThinkingMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `AssistantTextMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `AssistantThinkingMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `AssistantToolUseMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `AttachmentMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `CollapsedReadSearchContent.tsx`：處理訊息渲染元件中的搜尋、過濾或召回邏輯。
+      - `CompactBoundaryMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `GroupedToolUseContent.tsx`：渲染訊息渲染元件中的 `GroupedToolUseContent` 元件。
+      - `HighlightedThinkingText.tsx`：渲染訊息渲染元件中的 `HighlightedThinkingText` 元件。
+      - `HookProgressMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `nullRenderingAttachments.ts`：訊息渲染元件中的 `nullRenderingAttachments` 模組，負責該主題下的具體實現。
+      - `PlanApprovalMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `RateLimitMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `ShutdownMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `SystemAPIErrorMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `SystemTextMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `TaskAssignmentMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `teamMemCollapsed.tsx`：處理訊息渲染元件中的團隊協作或多 agent 協作邏輯。
+      - `teamMemSaved.ts`：處理訊息渲染元件中的團隊協作或多 agent 協作邏輯。
+      - `UserAgentNotificationMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserBashInputMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserBashOutputMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserChannelMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserCommandMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserImageMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserLocalCommandOutputMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserMemoryInputMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserPlanMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserPromptMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserResourceUpdateMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserTeammateMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserTextMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+      - `UserToolResultMessage/`：`UserToolResultMessage` 子目錄。
+        - `RejectedPlanMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+        - `RejectedToolUseMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+        - `UserToolCanceledMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+        - `UserToolErrorMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+        - `UserToolRejectMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+        - `UserToolResultMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+        - `UserToolSuccessMessage.tsx`：渲染訊息渲染元件中的訊息節點。
+        - `utils.tsx`：提供訊息渲染元件的輔助函式與通用邏輯。
+    - `Messages.tsx`：處理工作臺 UI中的訊息構造、映射或渲染。
+    - `MessageSelector.tsx`：實現工作臺 UI中的選擇器元件。
+    - `MessageTimestamp.tsx`：處理工作臺 UI中的訊息構造、映射或渲染。
+    - `ModelPicker.tsx`：實現工作臺 UI中的選擇器元件。
+    - `NativeAutoUpdater.tsx`：負責工作臺 UI的更新流程。
+    - `NotebookEditToolUseRejectedMessage.tsx`：渲染工作臺 UI中的訊息節點。
+    - `OffscreenFreeze.tsx`：渲染工作臺 UI中的 `OffscreenFreeze` 元件。
+    - `Onboarding.tsx`：渲染工作臺 UI中的 `Onboarding` 元件。
+    - `OutputStylePicker.tsx`：實現工作臺 UI中的選擇器元件。
+    - `PackageManagerAutoUpdater.tsx`：負責工作臺 UI的更新流程。
+    - `Passes/`：權益或通行證展示元件。
+      - `Passes.tsx`：渲染`Passes` 元件中的 `Passes` 元件。
+    - `permissions/`：權限審批與權限解釋元件。
+      - `AskUserQuestionPermissionRequest/`：`AskUserQuestionPermissionRequest` 子目錄。
+        - `AskUserQuestionPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+        - `PreviewBox.tsx`：渲染權限審批元件中的 `PreviewBox` 元件。
+        - `PreviewQuestionView.tsx`：渲染權限審批元件中的 `PreviewQuestionView` 檢視。
+        - `QuestionNavigationBar.tsx`：渲染權限審批元件中的 `QuestionNavigationBar` 元件。
+        - `QuestionView.tsx`：渲染權限審批元件中的 `QuestionView` 檢視。
+        - `SubmitQuestionsView.tsx`：渲染權限審批元件中的 `SubmitQuestionsView` 檢視。
+        - `use-multiple-choice-state.ts`：維護權限審批元件相關狀態。
+      - `BashPermissionRequest/`：`BashPermissionRequest` 子目錄。
+        - `BashPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+        - `bashToolUseOptions.tsx`：處理權限審批元件中的 shell 執行、解析或安全約束。
+      - `ComputerUseApproval/`：`ComputerUseApproval` 子目錄。
+        - `ComputerUseApproval.tsx`：渲染權限審批元件中的 `ComputerUseApproval` 元件。
+      - `EnterPlanModePermissionRequest/`：`EnterPlanModePermissionRequest` 子目錄。
+        - `EnterPlanModePermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `ExitPlanModePermissionRequest/`：`ExitPlanModePermissionRequest` 子目錄。
+        - `ExitPlanModePermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `FallbackPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `FileEditPermissionRequest/`：`FileEditPermissionRequest` 子目錄。
+        - `FileEditPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `FilePermissionDialog/`：`FilePermissionDialog` 子目錄。
+        - `FilePermissionDialog.tsx`：實現權限審批元件中的 `FilePermissionDialog` 對話方塊。
+        - `ideDiffConfig.ts`：定義權限審批元件的設定項與預設值。
+        - `permissionOptions.tsx`：處理權限審批元件中的權限決策、說明或橋接邏輯。
+        - `useFilePermissionDialog.ts`：提供權限審批元件相關的 React Hook。
+        - `usePermissionHandler.ts`：提供權限審批元件相關的 React Hook。
+      - `FilesystemPermissionRequest/`：`FilesystemPermissionRequest` 子目錄。
+        - `FilesystemPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `FileWritePermissionRequest/`：`FileWritePermissionRequest` 子目錄。
+        - `FileWritePermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+        - `FileWriteToolDiff.tsx`：處理權限審批元件中的 diff 計算、展示或格式化。
+      - `hooks.ts`：實現權限審批元件相關的 hook 或 hook 輔助。
+      - `NotebookEditPermissionRequest/`：`NotebookEditPermissionRequest` 子目錄。
+        - `NotebookEditPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+        - `NotebookEditToolDiff.tsx`：處理權限審批元件中的 diff 計算、展示或格式化。
+      - `PermissionDecisionDebugInfo.tsx`：處理權限審批元件中的權限決策、說明或橋接邏輯。
+      - `PermissionDialog.tsx`：實現權限審批元件中的 `PermissionDialog` 對話方塊。
+      - `PermissionExplanation.tsx`：處理權限審批元件中的權限決策、說明或橋接邏輯。
+      - `PermissionPrompt.tsx`：定義權限審批元件的提示詞、模板或引導文案。
+      - `PermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `PermissionRequestTitle.tsx`：處理權限審批元件中的權限決策、說明或橋接邏輯。
+      - `PermissionRuleExplanation.tsx`：處理權限審批元件中的權限決策、說明或橋接邏輯。
+      - `PowerShellPermissionRequest/`：`PowerShellPermissionRequest` 子目錄。
+        - `PowerShellPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+        - `powershellToolUseOptions.tsx`：處理權限審批元件中的 shell 執行、解析或安全約束。
+      - `rules/`：`rules` 子目錄。
+        - `AddPermissionRules.tsx`：處理權限審批元件中的權限決策、說明或橋接邏輯。
+        - `AddWorkspaceDirectory.tsx`：渲染權限審批元件中的 `AddWorkspaceDirectory` 元件。
+        - `PermissionRuleDescription.tsx`：處理權限審批元件中的權限決策、說明或橋接邏輯。
+        - `PermissionRuleInput.tsx`：處理權限審批元件中的權限決策、說明或橋接邏輯。
+        - `PermissionRuleList.tsx`：渲染權限審批元件中的 `PermissionRuleList` 列表。
+        - `RecentDenialsTab.tsx`：渲染權限審批元件中的 `RecentDenialsTab` 元件。
+        - `RemoveWorkspaceDirectory.tsx`：渲染權限審批元件中的 `RemoveWorkspaceDirectory` 元件。
+        - `WorkspaceTab.tsx`：渲染權限審批元件中的 `WorkspaceTab` 元件。
+      - `SandboxPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `SedEditPermissionRequest/`：`SedEditPermissionRequest` 子目錄。
+        - `SedEditPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `shellPermissionHelpers.tsx`：提供權限審批元件的輔助函式與通用邏輯。
+      - `SkillPermissionRequest/`：`SkillPermissionRequest` 子目錄。
+        - `SkillPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `useShellPermissionFeedback.ts`：提供權限審批元件相關的 React Hook。
+      - `utils.ts`：提供權限審批元件的輔助函式與通用邏輯。
+      - `WebFetchPermissionRequest/`：`WebFetchPermissionRequest` 子目錄。
+        - `WebFetchPermissionRequest.tsx`：實現權限審批元件中的請求處理介面或物件。
+      - `WorkerBadge.tsx`：渲染權限審批元件中的 `WorkerBadge` 元件。
+      - `WorkerPendingPermission.tsx`：處理權限審批元件中的權限決策、說明或橋接邏輯。
+    - `PrBadge.tsx`：渲染工作臺 UI中的 `PrBadge` 元件。
+    - `PressEnterToContinue.tsx`：渲染工作臺 UI中的 `PressEnterToContinue` 元件。
+    - `PromptInput/`：輸入區主鏈路與輸入輔助元件。
+      - `HistorySearchInput.tsx`：處理輸入區元件中的歷史記錄與回放。
+      - `inputModes.ts`：輸入區元件中的 `inputModes` 模組，負責該主題下的具體實現。
+      - `inputPaste.ts`：輸入區元件中的 `inputPaste` 模組，負責該主題下的具體實現。
+      - `IssueFlagBanner.tsx`：渲染輸入區元件中的 `IssueFlagBanner` 元件。
+      - `Notifications.tsx`：渲染輸入區元件中的 `Notifications` 元件。
+      - `PromptInput.tsx`：渲染輸入區元件中的 `PromptInput` 元件。
+      - `PromptInputFooter.tsx`：渲染輸入區元件中的 `PromptInputFooter` 元件。
+      - `PromptInputFooterLeftSide.tsx`：渲染輸入區元件中的 `PromptInputFooterLeftSide` 元件。
+      - `PromptInputFooterSuggestions.tsx`：渲染輸入區元件中的 `PromptInputFooterSuggestions` 元件。
+      - `PromptInputHelpMenu.tsx`：實現輸入區元件中的 `PromptInputHelpMenu` 選單或面板。
+      - `PromptInputModeIndicator.tsx`：展示輸入區元件中的狀態指示資訊。
+      - `PromptInputQueuedCommands.tsx`：渲染輸入區元件中的 `PromptInputQueuedCommands` 元件。
+      - `PromptInputStashNotice.tsx`：渲染輸入區元件中的 `PromptInputStashNotice` 元件。
+      - `SandboxPromptFooterHint.tsx`：渲染輸入區元件中的 `SandboxPromptFooterHint` 元件。
+      - `ShimmeredInput.tsx`：渲染輸入區元件中的 `ShimmeredInput` 元件。
+      - `useMaybeTruncateInput.ts`：提供輸入區元件相關的 React Hook。
+      - `usePromptInputPlaceholder.ts`：提供輸入區元件相關的 React Hook。
+      - `useShowFastIconHint.ts`：提供輸入區元件相關的 React Hook。
+      - `useSwarmBanner.ts`：提供輸入區元件相關的 React Hook。
+      - `utils.ts`：提供輸入區元件的輔助函式與通用邏輯。
+      - `VoiceIndicator.tsx`：展示輸入區元件中的狀態指示資訊。
+    - `QuickOpenDialog.tsx`：實現工作臺 UI中的 `QuickOpenDialog` 對話方塊。
+    - `RemoteCallout.tsx`：處理工作臺 UI中的遠端連線、橋接或跨端同步邏輯。
+    - `RemoteEnvironmentDialog.tsx`：實現工作臺 UI中的 `RemoteEnvironmentDialog` 對話方塊。
+    - `ResumeTask.tsx`：實現工作臺 UI的任務邏輯。
+    - `sandbox/`：sandbox 設定與診斷元件。
+      - `SandboxConfigTab.tsx`：渲染sandbox 元件中的 `SandboxConfigTab` 元件。
+      - `SandboxDependenciesTab.tsx`：渲染sandbox 元件中的 `SandboxDependenciesTab` 元件。
+      - `SandboxDoctorSection.tsx`：渲染sandbox 元件中的 `SandboxDoctorSection` 元件。
+      - `SandboxOverridesTab.tsx`：渲染sandbox 元件中的 `SandboxOverridesTab` 元件。
+      - `SandboxSettings.tsx`：渲染sandbox 元件中的 `SandboxSettings` 元件。
+    - `SandboxViolationExpandedView.tsx`：渲染工作臺 UI中的 `SandboxViolationExpandedView` 檢視。
+    - `ScrollKeybindingHandler.tsx`：渲染工作臺 UI中的 `ScrollKeybindingHandler` 元件。
+    - `SearchBox.tsx`：處理工作臺 UI中的搜尋、過濾或召回邏輯。
+    - `SentryErrorBoundary.ts`：工作臺 UI中的 `SentryErrorBoundary` 模組，負責該主題下的具體實現。
+    - `SessionBackgroundHint.tsx`：處理工作臺 UI中的會話狀態、會話資料或會話同步。
+    - `SessionPreview.tsx`：處理工作臺 UI中的會話狀態、會話資料或會話同步。
+    - `Settings/`：設定頁與狀態/用量元件。
+      - `Config.tsx`：定義設定元件的設定項與預設值。
+      - `Settings.tsx`：渲染設定元件中的 `Settings` 元件。
+      - `Status.tsx`：計算、展示或同步設定元件狀態。
+      - `Usage.tsx`：渲染設定元件中的 `Usage` 元件。
+    - `shell/`：shell 輸出渲染輔助元件。
+      - `ExpandShellOutputContext.tsx`：定義shell 元件的上下文物件或上下文元件。
+      - `OutputLine.tsx`：處理shell 元件中的輸出格式化或輸出落盤邏輯。
+      - `ShellProgressMessage.tsx`：渲染shell 元件中的訊息節點。
+      - `ShellTimeDisplay.tsx`：處理shell 元件中的 shell 執行、解析或安全約束。
+    - `ShowInIDEPrompt.tsx`：定義工作臺 UI的提示詞、模板或引導文案。
+    - `SkillImprovementSurvey.tsx`：渲染工作臺 UI中的 `SkillImprovementSurvey` 元件。
+    - `skills/`：skills 瀏覽與說明元件。
+      - `SkillsMenu.tsx`：實現skills 元件中的 `SkillsMenu` 選單或面板。
+    - `Spinner/`：等待態與流式反饋元件。
+      - `FlashingChar.tsx`：渲染spinner 元件中的 `FlashingChar` 元件。
+      - `GlimmerMessage.tsx`：渲染spinner 元件中的訊息節點。
+      - `index.ts`：匯出spinner 元件的公共入口。
+      - `ShimmerChar.tsx`：渲染spinner 元件中的 `ShimmerChar` 元件。
+      - `SpinnerAnimationRow.tsx`：渲染spinner 元件中的行級或條目級 UI。
+      - `SpinnerGlyph.tsx`：渲染spinner 元件中的 `SpinnerGlyph` 元件。
+      - `teammateSelectHint.ts`：處理spinner 元件中的團隊協作或多 agent 協作邏輯。
+      - `TeammateSpinnerLine.tsx`：處理spinner 元件中的團隊協作或多 agent 協作邏輯。
+      - `TeammateSpinnerTree.tsx`：處理spinner 元件中的團隊協作或多 agent 協作邏輯。
+      - `useShimmerAnimation.ts`：提供spinner 元件相關的 React Hook。
+      - `useStalledAnimation.ts`：提供spinner 元件相關的 React Hook。
+      - `utils.ts`：提供spinner 元件的輔助函式與通用邏輯。
+    - `Spinner.tsx`：渲染工作臺 UI中的 `Spinner` 元件。
+    - `Stats.tsx`：渲染工作臺 UI中的 `Stats` 元件。
+    - `StatusLine.tsx`：計算、展示或同步工作臺 UI狀態。
+    - `StatusNotices.tsx`：計算、展示或同步工作臺 UI狀態。
+    - `StructuredDiff/`：結構化 diff 渲染元件。
+      - `colorDiff.ts`：處理`StructuredDiff` 元件中的 diff 計算、展示或格式化。
+      - `Fallback.tsx`：渲染`StructuredDiff` 元件中的 `Fallback` 元件。
+    - `StructuredDiff.tsx`：處理工作臺 UI中的 diff 計算、展示或格式化。
+    - `StructuredDiffList.tsx`：渲染工作臺 UI中的 `StructuredDiffList` 列表。
+    - `TagTabs.tsx`：渲染工作臺 UI中的 `TagTabs` 元件。
+    - `TaskListV2.tsx`：處理工作臺 UI中的任務裝配、狀態或輸出邏輯。
+    - `tasks/`：後臺任務面板元件。
+      - `AsyncAgentDetailDialog.tsx`：實現任務面板元件中的 `AsyncAgentDetailDialog` 對話方塊。
+      - `BackgroundTask.tsx`：實現任務面板元件的任務邏輯。
+      - `BackgroundTasksDialog.tsx`：實現任務面板元件中的 `BackgroundTasksDialog` 對話方塊。
+      - `BackgroundTaskStatus.tsx`：計算、展示或同步任務面板元件狀態。
+      - `DreamDetailDialog.tsx`：實現任務面板元件中的 `DreamDetailDialog` 對話方塊。
+      - `InProcessTeammateDetailDialog.tsx`：實現任務面板元件中的 `InProcessTeammateDetailDialog` 對話方塊。
+      - `RemoteSessionDetailDialog.tsx`：實現任務面板元件中的 `RemoteSessionDetailDialog` 對話方塊。
+      - `RemoteSessionProgress.tsx`：處理任務面板元件中的會話狀態、會話資料或會話同步。
+      - `renderToolActivity.tsx`：渲染任務面板元件中的 `renderToolActivity` 元件。
+      - `ShellDetailDialog.tsx`：實現任務面板元件中的 `ShellDetailDialog` 對話方塊。
+      - `ShellProgress.tsx`：處理任務面板元件中的 shell 執行、解析或安全約束。
+      - `taskStatusUtils.tsx`：提供任務面板元件的輔助函式與通用邏輯。
+    - `TeammateViewHeader.tsx`：處理工作臺 UI中的團隊協作或多 agent 協作邏輯。
+    - `teams/`：團隊/teammate/swarm 控制面元件。
+      - `TeamsDialog.tsx`：實現團隊協作元件中的 `TeamsDialog` 對話方塊。
+      - `TeamStatus.tsx`：計算、展示或同步團隊協作元件狀態。
+    - `TeleportError.tsx`：渲染工作臺 UI中的 `TeleportError` 元件。
+    - `TeleportProgress.tsx`：渲染工作臺 UI中的 `TeleportProgress` 元件。
+    - `TeleportRepoMismatchDialog.tsx`：實現工作臺 UI中的 `TeleportRepoMismatchDialog` 對話方塊。
+    - `TeleportResumeWrapper.tsx`：封裝工作臺 UI的外層邊界或包裝邏輯。
+    - `TeleportStash.tsx`：渲染工作臺 UI中的 `TeleportStash` 元件。
+    - `TextInput.tsx`：渲染工作臺 UI中的 `TextInput` 元件。
+    - `ThemePicker.tsx`：實現工作臺 UI中的選擇器元件。
+    - `ThinkingToggle.tsx`：渲染工作臺 UI中的 `ThinkingToggle` 元件。
+    - `TokenWarning.tsx`：給出工作臺 UI中的告警或風險提示。
+    - `ToolUseLoader.tsx`：負責工作臺 UI的載入、發現或延遲初始化。
+    - `TrustDialog/`：信任與安全確認元件。
+      - `TrustDialog.tsx`：實現`TrustDialog` 元件中的 `TrustDialog` 對話方塊。
+      - `utils.ts`：提供`TrustDialog` 元件的輔助函式與通用邏輯。
+    - `ui/`：通用 UI 拼裝元件。
+      - `OrderedList.tsx`：渲染通用 UI 元件中的 `OrderedList` 列表。
+      - `OrderedListItem.tsx`：渲染通用 UI 元件中的行級或條目級 UI。
+      - `TreeSelect.tsx`：渲染通用 UI 元件中的 `TreeSelect` 元件。
+    - `ValidationErrorsList.tsx`：渲染工作臺 UI中的 `ValidationErrorsList` 列表。
+    - `VimTextInput.tsx`：渲染工作臺 UI中的 `VimTextInput` 元件。
+    - `VirtualMessageList.tsx`：渲染工作臺 UI中的 `VirtualMessageList` 列表。
+    - `wizard/`：嚮導容器與步驟導航元件。
+      - `index.ts`：匯出`wizard` 元件的公共入口。
+      - `useWizard.ts`：提供`wizard` 元件相關的 React Hook。
+      - `WizardDialogLayout.tsx`：渲染`wizard` 元件中的 `WizardDialogLayout` 元件。
+      - `WizardNavigationFooter.tsx`：渲染`wizard` 元件中的 `WizardNavigationFooter` 元件。
+      - `WizardProvider.tsx`：提供`wizard` 元件的 provider 實現。
+    - `WorkflowMultiselectDialog.tsx`：實現工作臺 UI中的 `WorkflowMultiselectDialog` 對話方塊。
+    - `WorktreeExitDialog.tsx`：實現工作臺 UI中的 `WorktreeExitDialog` 對話方塊。
+  - `constants/`：全域性常量、列舉與靜態配置。
+    - `apiLimits.ts`：`constants` 模組中的 `apiLimits` 模組，負責該主題下的具體實現。
+    - `betas.ts`：`constants` 模組中的 `betas` 模組，負責該主題下的具體實現。
+    - `common.ts`：`constants` 模組中的 `common` 模組，負責該主題下的具體實現。
+    - `cyberRiskInstruction.ts`：`constants` 模組中的 `cyberRiskInstruction` 模組，負責該主題下的具體實現。
+    - `errorIds.ts`：`constants` 模組中的 `errorIds` 模組，負責該主題下的具體實現。
+    - `figures.ts`：`constants` 模組中的 `figures` 模組，負責該主題下的具體實現。
+    - `files.ts`：`constants` 模組中的 `files` 模組，負責該主題下的具體實現。
+    - `github-app.ts`：處理`constants` 模組中的 Git 整合邏輯。
+    - `keys.ts`：`constants` 模組中的 `keys` 模組，負責該主題下的具體實現。
+    - `messages.ts`：處理`constants` 模組中的訊息構造、映射或渲染。
+    - `oauth.ts`：處理`constants` 模組中的認證、授權或憑證邏輯。
+    - `outputStyles.ts`：處理`constants` 模組中的輸出格式化或輸出落盤邏輯。
+    - `product.ts`：`constants` 模組中的 `product` 模組，負責該主題下的具體實現。
+    - `prompts.ts`：定義`constants` 模組的提示詞、模板或引導文案。
+    - `spinnerVerbs.ts`：`constants` 模組中的 `spinnerVerbs` 模組，負責該主題下的具體實現。
+    - `system.ts`：`constants` 模組中的 `system` 模組，負責該主題下的具體實現。
+    - `systemPromptSections.ts`：定義`constants` 模組的提示詞、模板或引導文案。
+    - `toolLimits.ts`：`constants` 模組中的 `toolLimits` 模組，負責該主題下的具體實現。
+    - `tools.ts`：`constants` 模組中的 `tools` 模組，負責該主題下的具體實現。
+    - `turnCompletionVerbs.ts`：`constants` 模組中的 `turnCompletionVerbs` 模組，負責該主題下的具體實現。
+    - `xml.ts`：`constants` 模組中的 `xml` 模組，負責該主題下的具體實現。
+  - `context/`：React Context 與共享狀態注入層。
+    - `fpsMetrics.tsx`：渲染共享上下文中的 `fpsMetrics` 元件。
+    - `mailbox.tsx`：渲染共享上下文中的 `mailbox` 元件。
+    - `modalContext.tsx`：定義共享上下文的上下文物件或上下文元件。
+    - `notifications.tsx`：渲染共享上下文中的 `notifications` 元件。
+    - `overlayContext.tsx`：定義共享上下文的上下文物件或上下文元件。
+    - `promptOverlayContext.tsx`：定義共享上下文的上下文物件或上下文元件。
+    - `QueuedMessageContext.tsx`：定義共享上下文的上下文物件或上下文元件。
+    - `stats.tsx`：渲染共享上下文中的 `stats` 元件。
+    - `voice.tsx`：渲染共享上下文中的 `voice` 元件。
+  - `context.ts`：全域性上下文入口，用來拼裝共享上下文和執行時依賴。
+  - `coordinator/`：協調者模式與多 agent 協作控制。
+    - `coordinatorMode.ts`：定義`coordinator` 模組中的模式列舉或模式切換邏輯。
+  - `cost-tracker.ts`：成本跟蹤入口，負責使用量/成本統計相關邏輯。
+  - `costHook.ts`：成本鉤子模組，把成本統計接入執行流程。
+  - `dialogLaunchers.tsx`：全域性對話方塊啟動器，統一拉起各類彈層或流程。
+  - `entrypoints/`：程式入口、SDK 入口與啟動引數邊界。
+    - `agentSdkTypes.ts`：定義程式入口使用的型別、介面或結構。
+    - `cli.tsx`：渲染程式入口中的 `cli` 元件。
+    - `init.ts`：程式入口中的 `init` 模組，負責該主題下的具體實現。
+    - `mcp.ts`：處理程序入口中的 MCP 整合邏輯。
+    - `sandboxTypes.ts`：定義程式入口使用的型別、介面或結構。
+    - `sdk/`：SDK schema 與型別入口。
+      - `controlSchemas.ts`：定義`sdk` 入口的資料 schema 或結構化約束。
+      - `coreSchemas.ts`：定義`sdk` 入口的資料 schema 或結構化約束。
+      - `coreTypes.ts`：定義`sdk` 入口使用的型別、介面或結構。
+  - `history.ts`：歷史記錄入口，處理會話或互動歷史相關邏輯。
+  - `hooks/`：跨元件複用的 React Hook。
+    - `fileSuggestions.ts`：跨元件 Hook中的 `fileSuggestions` 模組，負責該主題下的具體實現。
+    - `notifs/`：`notifs` hook 子目錄。
+      - `useAutoModeUnavailableNotification.ts`：提供`notifs` Hook相關的 React Hook。
+      - `useCanSwitchToExistingSubscription.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useDeprecationWarningNotification.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useFastModeNotification.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useIDEStatusIndicator.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useInstallMessages.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useLspInitializationNotification.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useMcpConnectivityStatus.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useModelMigrationNotifications.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useNpmDeprecationNotification.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `usePluginAutoupdateNotification.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `usePluginInstallationStatus.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useRateLimitWarningNotification.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useSettingsErrors.tsx`：提供`notifs` Hook相關的 React Hook。
+      - `useStartupNotification.ts`：提供`notifs` Hook相關的 React Hook。
+      - `useTeammateShutdownNotification.ts`：提供`notifs` Hook相關的 React Hook。
+    - `renderPlaceholder.ts`：跨元件 Hook中的 `renderPlaceholder` 模組，負責該主題下的具體實現。
+    - `toolPermission/`：`toolPermission` hook 子目錄。
+      - `handlers/`：`handlers` 子目錄。
+        - `coordinatorHandler.ts`：`toolPermission` Hook中的 `coordinatorHandler` 模組，負責該主題下的具體實現。
+        - `interactiveHandler.ts`：`toolPermission` Hook中的 `interactiveHandler` 模組，負責該主題下的具體實現。
+        - `swarmWorkerHandler.ts`：處理`toolPermission` Hook中的團隊協作或多 agent 協作邏輯。
+      - `PermissionContext.ts`：定義`toolPermission` Hook的上下文物件或上下文元件。
+      - `permissionLogging.ts`：處理`toolPermission` Hook中的權限決策、說明或橋接邏輯。
+    - `unifiedSuggestions.ts`：跨元件 Hook中的 `unifiedSuggestions` 模組，負責該主題下的具體實現。
+    - `useAfterFirstRender.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useApiKeyVerification.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useArrowKeyHistory.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useAssistantHistory.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useAwaySummary.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useBackgroundTaskNavigation.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useBlink.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useCancelRequest.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useCanUseTool.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useChromeExtensionNotification.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useClaudeCodeHintRecommendation.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useClipboardImageHint.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useCommandKeybindings.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useCommandQueue.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useCopyOnSelect.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useDeferredHookMessages.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useDiffData.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useDiffInIDE.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useDirectConnect.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useDoublePress.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useDynamicConfig.ts`：定義跨元件 Hook的設定項與預設值。
+    - `useElapsedTime.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useExitOnCtrlCD.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useExitOnCtrlCDWithKeybindings.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useFileHistorySnapshotInit.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useGlobalKeybindings.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useHistorySearch.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useIdeAtMentioned.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useIdeConnectionStatus.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useIDEIntegration.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useIdeLogging.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useIdeSelection.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useInboxPoller.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useInputBuffer.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useIssueFlagBanner.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useLogMessages.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useLspPluginRecommendation.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useMailboxBridge.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useMainLoopModel.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useManagePlugins.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useMemoryUsage.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useMergedClients.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useMergedCommands.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useMergedTools.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useMinDisplayTime.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useNotifyAfterTimeout.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useOfficialMarketplaceNotification.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `usePasteHandler.ts`：提供跨元件 Hook相關的 React Hook。
+    - `usePluginRecommendationBase.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `usePromptsFromClaudeInChrome.tsx`：定義跨元件 Hook的提示詞、模板或引導文案。
+    - `usePromptSuggestion.ts`：定義跨元件 Hook的提示詞、模板或引導文案。
+    - `usePrStatus.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useQueueProcessor.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useRemoteSession.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useReplBridge.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useScheduledTasks.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useSearchInput.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useSessionBackgrounding.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useSettings.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useSettingsChange.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useSkillImprovementSurvey.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useSkillsChange.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useSSHSession.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useSwarmInitialization.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useSwarmPermissionPoller.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useTaskListWatcher.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useTasksV2.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useTeammateViewAutoExit.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useTeleportResume.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useTerminalSize.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useTextInput.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useTimeout.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useTurnDiffs.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useTypeahead.tsx`：提供跨元件 Hook相關的 React Hook。
+    - `useUpdateNotification.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useVimInput.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useVirtualScroll.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useVoice.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useVoiceEnabled.ts`：提供跨元件 Hook相關的 React Hook。
+    - `useVoiceIntegration.tsx`：提供跨元件 Hook相關的 React Hook。
+  - `ink/`：終端渲染基礎設施與 Ink 相關實現。
+    - `Ansi.tsx`：渲染Ink 模組中的 `Ansi` 元件。
+    - `bidi.ts`：Ink 模組中的 `bidi` 模組，負責該主題下的具體實現。
+    - `clearTerminal.ts`：Ink 模組中的 `clearTerminal` 模組，負責該主題下的具體實現。
+    - `colorize.ts`：Ink 模組中的 `colorize` 模組，負責該主題下的具體實現。
+    - `components/`：`components` Ink 子目錄，承載終端渲染底層能力。
+      - `AlternateScreen.tsx`：渲染`components` Ink 模組中的 `AlternateScreen` 元件。
+      - `App.tsx`：渲染`components` Ink 模組中的 `App` 元件。
+      - `AppContext.ts`：定義`components` Ink 模組的上下文物件或上下文元件。
+      - `Box.tsx`：渲染`components` Ink 模組中的 `Box` 元件。
+      - `Button.tsx`：渲染`components` Ink 模組中的 `Button` 元件。
+      - `ClockContext.tsx`：定義`components` Ink 模組的上下文物件或上下文元件。
+      - `CursorDeclarationContext.ts`：定義`components` Ink 模組的上下文物件或上下文元件。
+      - `ErrorOverview.tsx`：渲染`components` Ink 模組中的 `ErrorOverview` 元件。
+      - `Link.tsx`：渲染`components` Ink 模組中的 `Link` 元件。
+      - `Newline.tsx`：渲染`components` Ink 模組中的 `Newline` 元件。
+      - `NoSelect.tsx`：渲染`components` Ink 模組中的 `NoSelect` 元件。
+      - `RawAnsi.tsx`：渲染`components` Ink 模組中的 `RawAnsi` 元件。
+      - `ScrollBox.tsx`：渲染`components` Ink 模組中的 `ScrollBox` 元件。
+      - `Spacer.tsx`：渲染`components` Ink 模組中的 `Spacer` 元件。
+      - `StdinContext.ts`：定義`components` Ink 模組的上下文物件或上下文元件。
+      - `TerminalFocusContext.tsx`：定義`components` Ink 模組的上下文物件或上下文元件。
+      - `TerminalSizeContext.tsx`：定義`components` Ink 模組的上下文物件或上下文元件。
+      - `Text.tsx`：渲染`components` Ink 模組中的 `Text` 元件。
+    - `constants.ts`：集中定義Ink 模組相關常量。
+    - `dom.ts`：Ink 模組中的 `dom` 模組，負責該主題下的具體實現。
+    - `events/`：`events` Ink 子目錄，承載終端渲染底層能力。
+      - `click-event.ts`：`events` Ink 模組中的 `click-event` 模組，負責該主題下的具體實現。
+      - `dispatcher.ts`：`events` Ink 模組中的 `dispatcher` 模組，負責該主題下的具體實現。
+      - `emitter.ts`：`events` Ink 模組中的 `emitter` 模組，負責該主題下的具體實現。
+      - `event-handlers.ts`：`events` Ink 模組中的 `event-handlers` 模組，負責該主題下的具體實現。
+      - `event.ts`：`events` Ink 模組中的 `event` 模組，負責該主題下的具體實現。
+      - `focus-event.ts`：`events` Ink 模組中的 `focus-event` 模組，負責該主題下的具體實現。
+      - `input-event.ts`：`events` Ink 模組中的 `input-event` 模組，負責該主題下的具體實現。
+      - `keyboard-event.ts`：`events` Ink 模組中的 `keyboard-event` 模組，負責該主題下的具體實現。
+      - `terminal-event.ts`：`events` Ink 模組中的 `terminal-event` 模組，負責該主題下的具體實現。
+      - `terminal-focus-event.ts`：`events` Ink 模組中的 `terminal-focus-event` 模組，負責該主題下的具體實現。
+    - `focus.ts`：Ink 模組中的 `focus` 模組，負責該主題下的具體實現。
+    - `frame.ts`：Ink 模組中的 `frame` 模組，負責該主題下的具體實現。
+    - `get-max-width.ts`：Ink 模組中的 `get-max-width` 模組，負責該主題下的具體實現。
+    - `hit-test.ts`：Ink 模組中的 `hit-test` 模組，負責該主題下的具體實現。
+    - `hooks/`：`hooks` Ink 子目錄，承載終端渲染底層能力。
+      - `use-animation-frame.ts`：`hooks` Ink 模組中的 `use-animation-frame` 模組，負責該主題下的具體實現。
+      - `use-app.ts`：`hooks` Ink 模組中的 `use-app` 模組，負責該主題下的具體實現。
+      - `use-declared-cursor.ts`：`hooks` Ink 模組中的 `use-declared-cursor` 模組，負責該主題下的具體實現。
+      - `use-input.ts`：`hooks` Ink 模組中的 `use-input` 模組，負責該主題下的具體實現。
+      - `use-interval.ts`：`hooks` Ink 模組中的 `use-interval` 模組，負責該主題下的具體實現。
+      - `use-search-highlight.ts`：處理`hooks` Ink 模組中的搜尋、過濾或召回邏輯。
+      - `use-selection.ts`：`hooks` Ink 模組中的 `use-selection` 模組，負責該主題下的具體實現。
+      - `use-stdin.ts`：`hooks` Ink 模組中的 `use-stdin` 模組，負責該主題下的具體實現。
+      - `use-tab-status.ts`：計算、展示或同步`hooks` Ink 模組狀態。
+      - `use-terminal-focus.ts`：`hooks` Ink 模組中的 `use-terminal-focus` 模組，負責該主題下的具體實現。
+      - `use-terminal-title.ts`：`hooks` Ink 模組中的 `use-terminal-title` 模組，負責該主題下的具體實現。
+      - `use-terminal-viewport.ts`：`hooks` Ink 模組中的 `use-terminal-viewport` 模組，負責該主題下的具體實現。
+    - `ink.tsx`：渲染Ink 模組中的 `ink` 元件。
+    - `instances.ts`：Ink 模組中的 `instances` 模組，負責該主題下的具體實現。
+    - `layout/`：`layout` Ink 子目錄，承載終端渲染底層能力。
+      - `engine.ts`：`layout` Ink 模組中的 `engine` 模組，負責該主題下的具體實現。
+      - `geometry.ts`：`layout` Ink 模組中的 `geometry` 模組，負責該主題下的具體實現。
+      - `node.ts`：`layout` Ink 模組中的 `node` 模組，負責該主題下的具體實現。
+      - `yoga.ts`：`layout` Ink 模組中的 `yoga` 模組，負責該主題下的具體實現。
+    - `line-width-cache.ts`：Ink 模組中的 `line-width-cache` 模組，負責該主題下的具體實現。
+    - `log-update.ts`：Ink 模組中的 `log-update` 模組，負責該主題下的具體實現。
+    - `measure-element.ts`：Ink 模組中的 `measure-element` 模組，負責該主題下的具體實現。
+    - `measure-text.ts`：Ink 模組中的 `measure-text` 模組，負責該主題下的具體實現。
+    - `node-cache.ts`：Ink 模組中的 `node-cache` 模組，負責該主題下的具體實現。
+    - `optimizer.ts`：Ink 模組中的 `optimizer` 模組，負責該主題下的具體實現。
+    - `output.ts`：處理Ink 模組中的輸出格式化或輸出落盤邏輯。
+    - `parse-keypress.ts`：負責Ink 模組的解析邏輯。
+    - `reconciler.ts`：Ink 模組中的 `reconciler` 模組，負責該主題下的具體實現。
+    - `render-border.ts`：Ink 模組中的 `render-border` 模組，負責該主題下的具體實現。
+    - `render-node-to-output.ts`：處理Ink 模組中的輸出格式化或輸出落盤邏輯。
+    - `render-to-screen.ts`：Ink 模組中的 `render-to-screen` 模組，負責該主題下的具體實現。
+    - `renderer.ts`：Ink 模組中的 `renderer` 模組，負責該主題下的具體實現。
+    - `root.ts`：Ink 模組中的 `root` 模組，負責該主題下的具體實現。
+    - `screen.ts`：Ink 模組中的 `screen` 模組，負責該主題下的具體實現。
+    - `searchHighlight.ts`：處理Ink 模組中的搜尋、過濾或召回邏輯。
+    - `selection.ts`：Ink 模組中的 `selection` 模組，負責該主題下的具體實現。
+    - `squash-text-nodes.ts`：Ink 模組中的 `squash-text-nodes` 模組，負責該主題下的具體實現。
+    - `stringWidth.ts`：Ink 模組中的 `stringWidth` 模組，負責該主題下的具體實現。
+    - `styles.ts`：Ink 模組中的 `styles` 模組，負責該主題下的具體實現。
+    - `supports-hyperlinks.ts`：Ink 模組中的 `supports-hyperlinks` 模組，負責該主題下的具體實現。
+    - `tabstops.ts`：Ink 模組中的 `tabstops` 模組，負責該主題下的具體實現。
+    - `terminal-focus-state.ts`：維護Ink 模組相關狀態。
+    - `terminal-querier.ts`：Ink 模組中的 `terminal-querier` 模組，負責該主題下的具體實現。
+    - `terminal.ts`：Ink 模組中的 `terminal` 模組，負責該主題下的具體實現。
+    - `termio/`：`termio` Ink 子目錄，承載終端渲染底層能力。
+      - `ansi.ts`：`termio` Ink 模組中的 `ansi` 模組，負責該主題下的具體實現。
+      - `csi.ts`：`termio` Ink 模組中的 `csi` 模組，負責該主題下的具體實現。
+      - `dec.ts`：`termio` Ink 模組中的 `dec` 模組，負責該主題下的具體實現。
+      - `esc.ts`：`termio` Ink 模組中的 `esc` 模組，負責該主題下的具體實現。
+      - `osc.ts`：`termio` Ink 模組中的 `osc` 模組，負責該主題下的具體實現。
+      - `parser.ts`：負責`termio` Ink 模組的解析邏輯。
+      - `sgr.ts`：`termio` Ink 模組中的 `sgr` 模組，負責該主題下的具體實現。
+      - `tokenize.ts`：`termio` Ink 模組中的 `tokenize` 模組，負責該主題下的具體實現。
+      - `types.ts`：定義`termio` Ink 模組使用的型別、介面或結構。
+    - `termio.ts`：Ink 模組中的 `termio` 模組，負責該主題下的具體實現。
+    - `useTerminalNotification.ts`：提供Ink 模組相關的 React Hook。
+    - `warn.ts`：Ink 模組中的 `warn` 模組，負責該主題下的具體實現。
+    - `widest-line.ts`：Ink 模組中的 `widest-line` 模組，負責該主題下的具體實現。
+    - `wrap-text.ts`：Ink 模組中的 `wrap-text` 模組，負責該主題下的具體實現。
+    - `wrapAnsi.ts`：Ink 模組中的 `wrapAnsi` 模組，負責該主題下的具體實現。
+  - `ink.ts`：Ink 整合入口，連線終端渲染框架與應用層。
+  - `interactiveHelpers.tsx`：互動模式輔助模組，服務 REPL/TUI 中的互動細節。
+  - `keybindings/`：快捷鍵映射與鍵位策略。
+    - `defaultBindings.ts`：`keybindings` 模組中的 `defaultBindings` 模組，負責該主題下的具體實現。
+    - `KeybindingContext.tsx`：定義`keybindings` 模組的上下文物件或上下文元件。
+    - `KeybindingProviderSetup.tsx`：渲染`keybindings` 模組中的 `KeybindingProviderSetup` 元件。
+    - `loadUserBindings.ts`：負責`keybindings` 模組的載入、發現或延遲初始化。
+    - `match.ts`：`keybindings` 模組中的 `match` 模組，負責該主題下的具體實現。
+    - `parser.ts`：負責`keybindings` 模組的解析邏輯。
+    - `reservedShortcuts.ts`：`keybindings` 模組中的 `reservedShortcuts` 模組，負責該主題下的具體實現。
+    - `resolver.ts`：`keybindings` 模組中的 `resolver` 模組，負責該主題下的具體實現。
+    - `schema.ts`：定義`keybindings` 模組的資料 schema 或結構化約束。
+    - `shortcutFormat.ts`：`keybindings` 模組中的 `shortcutFormat` 模組，負責該主題下的具體實現。
+    - `template.ts`：`keybindings` 模組中的 `template` 模組，負責該主題下的具體實現。
+    - `useKeybinding.ts`：提供`keybindings` 模組相關的 React Hook。
+    - `useShortcutDisplay.ts`：提供`keybindings` 模組相關的 React Hook。
+    - `validate.ts`：負責`keybindings` 模組的驗證與約束檢查。
+  - `main.tsx`：主應用入口，負責啟動 TUI 工作臺。
+  - `memdir/`：memory 目錄檢索、召回與持久化。
+    - `findRelevantMemories.ts`：memdir 模組中的 `findRelevantMemories` 模組，負責該主題下的具體實現。
+    - `memdir.ts`：memdir 模組中的 `memdir` 模組，負責該主題下的具體實現。
+    - `memoryAge.ts`：處理memdir 模組中的 memory 讀取、寫入或同步邏輯。
+    - `memoryScan.ts`：處理memdir 模組中的 memory 讀取、寫入或同步邏輯。
+    - `memoryTypes.ts`：定義memdir 模組使用的型別、介面或結構。
+    - `paths.ts`：memdir 模組中的 `paths` 模組，負責該主題下的具體實現。
+    - `teamMemPaths.ts`：處理memdir 模組中的團隊協作或多 agent 協作邏輯。
+    - `teamMemPrompts.ts`：定義memdir 模組的提示詞、模板或引導文案。
+  - `migrations/`：版本遷移與歷史狀態修正。
+    - `migrateAutoUpdatesToSettings.ts`：`migrations` 模組中的 `migrateAutoUpdatesToSettings` 模組，負責該主題下的具體實現。
+    - `migrateBypassPermissionsAcceptedToSettings.ts`：處理`migrations` 模組中的權限決策、說明或橋接邏輯。
+    - `migrateEnableAllProjectMcpServersToSettings.ts`：處理`migrations` 模組中的 MCP 整合邏輯。
+    - `migrateFennecToOpus.ts`：`migrations` 模組中的 `migrateFennecToOpus` 模組，負責該主題下的具體實現。
+    - `migrateLegacyOpusToCurrent.ts`：`migrations` 模組中的 `migrateLegacyOpusToCurrent` 模組，負責該主題下的具體實現。
+    - `migrateOpusToOpus1m.ts`：`migrations` 模組中的 `migrateOpusToOpus1m` 模組，負責該主題下的具體實現。
+    - `migrateReplBridgeEnabledToRemoteControlAtStartup.ts`：處理`migrations` 模組中的遠端連線、橋接或跨端同步邏輯。
+    - `migrateSonnet1mToSonnet45.ts`：`migrations` 模組中的 `migrateSonnet1mToSonnet45` 模組，負責該主題下的具體實現。
+    - `migrateSonnet45ToSonnet46.ts`：`migrations` 模組中的 `migrateSonnet45ToSonnet46` 模組，負責該主題下的具體實現。
+    - `resetAutoModeOptInForDefaultOffer.ts`：`migrations` 模組中的 `resetAutoModeOptInForDefaultOffer` 模組，負責該主題下的具體實現。
+    - `resetProToOpusDefault.ts`：`migrations` 模組中的 `resetProToOpusDefault` 模組，負責該主題下的具體實現。
+  - `moreright/`：額外右側面板/佈局擴充套件能力。
+    - `useMoreRight.tsx`：提供`moreright` 模組相關的 React Hook。
+  - `native-ts/`：原生能力繫結與 TypeScript 側封裝。
+    - `color-diff/`：`color-diff` 子目錄。
+      - `index.ts`：匯出`native-ts` 模組的公共入口。
+    - `file-index/`：`file-index` 子目錄。
+      - `index.ts`：匯出`native-ts` 模組的公共入口。
+    - `yoga-layout/`：`yoga-layout` 子目錄。
+      - `enums.ts`：`native-ts` 模組中的 `enums` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`native-ts` 模組的公共入口。
+  - `outputStyles/`：輸出風格載入與樣式註冊。
+    - `loadOutputStylesDir.ts`：負責輸出風格模組的載入、發現或延遲初始化。
+  - `plugins/`：內建外掛與 bundled 外掛入口。
+    - `builtinPlugins.ts`：處理外掛模組中的外掛載入、管理或驗證邏輯。
+    - `bundled/`：`bundled` 子目錄。
+      - `index.ts`：匯出外掛模組的公共入口。
+  - `projectOnboardingState.ts`：專案引導狀態持久化與讀取邏輯。
+  - `query/`：query 執行迴圈的輔助配置與依賴。
+    - `config.ts`：定義query 輔助模組的設定項與預設值。
+    - `deps.ts`：query 輔助模組中的 `deps` 模組，負責該主題下的具體實現。
+    - `stopHooks.ts`：實現query 輔助模組相關的 hook 或 hook 輔助。
+    - `tokenBudget.ts`：query 輔助模組中的 `tokenBudget` 模組，負責該主題下的具體實現。
+  - `query.ts`：query 主迴圈編排，驅動一次會話請求的執行路徑。
+  - `QueryEngine.ts`：Query / Agent 執行引擎主實現，負責把輸入、工具呼叫和響應生成串成一次完整查詢。
+  - `remote/`：遠端會話、權限橋接與遠端適配。
+    - `remotePermissionBridge.ts`：處理遠端會話模組中的權限決策、說明或橋接邏輯。
+    - `RemoteSessionManager.ts`：管理遠端會話模組的生命週期、狀態或協調流程。
+    - `sdkMessageAdapter.ts`：作為遠端會話模組與外部能力之間的適配層。
+    - `SessionsWebSocket.ts`：處理遠端會話模組中的會話狀態、會話資料或會話同步。
+  - `replLauncher.tsx`：REPL 啟動器，負責拉起互動式工作臺。
+  - `schemas/`：schema 定義與結構化約束。
+    - `hooks.ts`：實現schema 模組相關的 hook 或 hook 輔助。
+  - `screens/`：整頁級工作臺螢幕元件。
+    - `Doctor.tsx`：渲染`screens` 模組中的 `Doctor` 元件。
+    - `REPL.tsx`：渲染`screens` 模組中的 `REPL` 元件。
+    - `ResumeConversation.tsx`：渲染`screens` 模組中的 `ResumeConversation` 元件。
+  - `server/`：本地服務端點與直連會話管理。
+    - `createDirectConnectSession.ts`：負責本地服務模組的建立與裝配邏輯。
+    - `directConnectManager.ts`：管理本地服務模組的生命週期、狀態或協調流程。
+    - `types.ts`：定義本地服務模組使用的型別、介面或結構。
+  - `services/`：按主題劃分的業務服務層。
+    - `AgentSummary/`：agent 摘要生成服務。
+      - `agentSummary.ts`：`AgentSummary` 服務中的 `agentSummary` 模組，負責該主題下的具體實現。
+    - `analytics/`：分析埋點和事件後設資料服務。
+      - `config.ts`：定義`analytics` 服務的設定項與預設值。
+      - `datadog.ts`：`analytics` 服務中的 `datadog` 模組，負責該主題下的具體實現。
+      - `firstPartyEventLogger.ts`：`analytics` 服務中的 `firstPartyEventLogger` 模組，負責該主題下的具體實現。
+      - `firstPartyEventLoggingExporter.ts`：`analytics` 服務中的 `firstPartyEventLoggingExporter` 模組，負責該主題下的具體實現。
+      - `growthbook.ts`：`analytics` 服務中的 `growthbook` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`analytics` 服務的公共入口。
+      - `metadata.ts`：`analytics` 服務中的 `metadata` 模組，負責該主題下的具體實現。
+      - `sink.ts`：`analytics` 服務中的 `sink` 模組，負責該主題下的具體實現。
+      - `sinkKillswitch.ts`：`analytics` 服務中的 `sinkKillswitch` 模組，負責該主題下的具體實現。
+    - `api/`：API 呼叫與重試封裝。
+      - `adminRequests.ts`：`api` 服務中的 `adminRequests` 模組，負責該主題下的具體實現。
+      - `bootstrap.ts`：`api` 服務中的 `bootstrap` 模組，負責該主題下的具體實現。
+      - `claude.ts`：`api` 服務中的 `claude` 模組，負責該主題下的具體實現。
+      - `client.ts`：實現`api` 服務對外部系統的用戶端封裝。
+      - `dumpPrompts.ts`：定義`api` 服務的提示詞、模板或引導文案。
+      - `emptyUsage.ts`：`api` 服務中的 `emptyUsage` 模組，負責該主題下的具體實現。
+      - `errors.ts`：`api` 服務中的 `errors` 模組，負責該主題下的具體實現。
+      - `errorUtils.ts`：提供`api` 服務的輔助函式與通用邏輯。
+      - `filesApi.ts`：`api` 服務中的 `filesApi` 模組，負責該主題下的具體實現。
+      - `firstTokenDate.ts`：`api` 服務中的 `firstTokenDate` 模組，負責該主題下的具體實現。
+      - `grove.ts`：`api` 服務中的 `grove` 模組，負責該主題下的具體實現。
+      - `logging.ts`：`api` 服務中的 `logging` 模組，負責該主題下的具體實現。
+      - `metricsOptOut.ts`：`api` 服務中的 `metricsOptOut` 模組，負責該主題下的具體實現。
+      - `overageCreditGrant.ts`：`api` 服務中的 `overageCreditGrant` 模組，負責該主題下的具體實現。
+      - `promptCacheBreakDetection.ts`：`api` 服務中的 `promptCacheBreakDetection` 模組，負責該主題下的具體實現。
+      - `referral.ts`：`api` 服務中的 `referral` 模組，負責該主題下的具體實現。
+      - `sessionIngress.ts`：處理`api` 服務中的會話狀態、會話資料或會話同步。
+      - `ultrareviewQuota.ts`：`api` 服務中的 `ultrareviewQuota` 模組，負責該主題下的具體實現。
+      - `usage.ts`：`api` 服務中的 `usage` 模組，負責該主題下的具體實現。
+      - `withRetry.ts`：`api` 服務中的 `withRetry` 模組，負責該主題下的具體實現。
+    - `autoDream/`：自動 dream/後臺探索服務。
+      - `autoDream.ts`：`autoDream` 服務中的 `autoDream` 模組，負責該主題下的具體實現。
+      - `config.ts`：定義`autoDream` 服務的設定項與預設值。
+      - `consolidationLock.ts`：`autoDream` 服務中的 `consolidationLock` 模組，負責該主題下的具體實現。
+      - `consolidationPrompt.ts`：定義`autoDream` 服務的提示詞、模板或引導文案。
+    - `awaySummary.ts`：服務層中的 `awaySummary` 模組，負責該主題下的具體實現。
+    - `claudeAiLimits.ts`：服務層中的 `claudeAiLimits` 模組，負責該主題下的具體實現。
+    - `claudeAiLimitsHook.ts`：實現服務層相關的 hook 或 hook 輔助。
+    - `compact/`：compact 壓縮與清理服務。
+      - `apiMicrocompact.ts`：處理`compact` 服務中的 compact 壓縮與清理邏輯。
+      - `autoCompact.ts`：處理`compact` 服務中的 compact 壓縮與清理邏輯。
+      - `compact.ts`：處理`compact` 服務中的 compact 壓縮與清理邏輯。
+      - `compactWarningHook.ts`：實現`compact` 服務相關的 hook 或 hook 輔助。
+      - `compactWarningState.ts`：維護`compact` 服務相關狀態。
+      - `grouping.ts`：`compact` 服務中的 `grouping` 模組，負責該主題下的具體實現。
+      - `microCompact.ts`：處理`compact` 服務中的 compact 壓縮與清理邏輯。
+      - `postCompactCleanup.ts`：處理`compact` 服務中的 compact 壓縮與清理邏輯。
+      - `prompt.ts`：定義`compact` 服務的提示詞、模板或引導文案。
+      - `sessionMemoryCompact.ts`：處理`compact` 服務中的會話狀態、會話資料或會話同步。
+      - `timeBasedMCConfig.ts`：定義`compact` 服務的設定項與預設值。
+    - `diagnosticTracking.ts`：服務層中的 `diagnosticTracking` 模組，負責該主題下的具體實現。
+    - `extractMemories/`：memory 提取服務。
+      - `extractMemories.ts`：`extractMemories` 服務中的 `extractMemories` 模組，負責該主題下的具體實現。
+      - `prompts.ts`：定義`extractMemories` 服務的提示詞、模板或引導文案。
+    - `internalLogging.ts`：服務層中的 `internalLogging` 模組，負責該主題下的具體實現。
+    - `lsp/`：LSP 查詢與程式碼理解服務。
+      - `config.ts`：定義`lsp` 服務的設定項與預設值。
+      - `LSPClient.ts`：實現`lsp` 服務對外部系統的用戶端封裝。
+      - `LSPDiagnosticRegistry.ts`：負責`lsp` 服務的登錄檔或註冊流程。
+      - `LSPServerInstance.ts`：`lsp` 服務中的 `LSPServerInstance` 模組，負責該主題下的具體實現。
+      - `LSPServerManager.ts`：管理`lsp` 服務的生命週期、狀態或協調流程。
+      - `manager.ts`：管理`lsp` 服務的生命週期、狀態或協調流程。
+      - `passiveFeedback.ts`：`lsp` 服務中的 `passiveFeedback` 模組，負責該主題下的具體實現。
+    - `MagicDocs/`：文件理解與文件輔助服務。
+      - `magicDocs.ts`：`MagicDocs` 服務中的 `magicDocs` 模組，負責該主題下的具體實現。
+      - `prompts.ts`：定義`MagicDocs` 服務的提示詞、模板或引導文案。
+    - `mcp/`：MCP 連線、配置與用戶端服務。
+      - `auth.ts`：處理`mcp` 服務中的認證、授權或憑證邏輯。
+      - `channelAllowlist.ts`：`mcp` 服務中的 `channelAllowlist` 模組，負責該主題下的具體實現。
+      - `channelNotification.ts`：處理`mcp` 服務中的通知或提示。
+      - `channelPermissions.ts`：處理`mcp` 服務中的權限決策、說明或橋接邏輯。
+      - `claudeai.ts`：`mcp` 服務中的 `claudeai` 模組，負責該主題下的具體實現。
+      - `client.ts`：實現`mcp` 服務對外部系統的用戶端封裝。
+      - `config.ts`：定義`mcp` 服務的設定項與預設值。
+      - `elicitationHandler.ts`：`mcp` 服務中的 `elicitationHandler` 模組，負責該主題下的具體實現。
+      - `envExpansion.ts`：`mcp` 服務中的 `envExpansion` 模組，負責該主題下的具體實現。
+      - `headersHelper.ts`：提供`mcp` 服務的輔助函式與通用邏輯。
+      - `InProcessTransport.ts`：實現`mcp` 服務的傳輸層。
+      - `MCPConnectionManager.tsx`：管理`mcp` 服務的生命週期、狀態或協調流程。
+      - `mcpStringUtils.ts`：提供`mcp` 服務的輔助函式與通用邏輯。
+      - `normalization.ts`：`mcp` 服務中的 `normalization` 模組，負責該主題下的具體實現。
+      - `oauthPort.ts`：處理`mcp` 服務中的認證、授權或憑證邏輯。
+      - `officialRegistry.ts`：負責`mcp` 服務的登錄檔或註冊流程。
+      - `SdkControlTransport.ts`：實現`mcp` 服務的傳輸層。
+      - `types.ts`：定義`mcp` 服務使用的型別、介面或結構。
+      - `useManageMCPConnections.ts`：提供`mcp` 服務相關的 React Hook。
+      - `utils.ts`：提供`mcp` 服務的輔助函式與通用邏輯。
+      - `vscodeSdkMcp.ts`：處理`mcp` 服務中的 MCP 整合邏輯。
+      - `xaa.ts`：`mcp` 服務中的 `xaa` 模組，負責該主題下的具體實現。
+      - `xaaIdpLogin.ts`：`mcp` 服務中的 `xaaIdpLogin` 模組，負責該主題下的具體實現。
+    - `mcpServerApproval.tsx`：處理服務層中的 MCP 整合邏輯。
+    - `mockRateLimits.ts`：服務層中的 `mockRateLimits` 模組，負責該主題下的具體實現。
+    - `notifier.ts`：服務層中的 `notifier` 模組，負責該主題下的具體實現。
+    - `oauth/`：OAuth 登入與 token 相關服務。
+      - `auth-code-listener.ts`：處理`oauth` 服務中的認證、授權或憑證邏輯。
+      - `client.ts`：實現`oauth` 服務對外部系統的用戶端封裝。
+      - `crypto.ts`：`oauth` 服務中的 `crypto` 模組，負責該主題下的具體實現。
+      - `getOauthProfile.ts`：處理`oauth` 服務中的認證、授權或憑證邏輯。
+      - `index.ts`：匯出`oauth` 服務的公共入口。
+    - `plugins/`：外掛服務層。
+      - `pluginCliCommands.ts`：處理`plugins` 服務中的外掛載入、管理或驗證邏輯。
+      - `PluginInstallationManager.ts`：管理`plugins` 服務的生命週期、狀態或協調流程。
+      - `pluginOperations.ts`：處理`plugins` 服務中的外掛載入、管理或驗證邏輯。
+    - `policyLimits/`：策略限額與能力邊界服務。
+      - `index.ts`：匯出`policyLimits` 服務的公共入口。
+      - `types.ts`：定義`policyLimits` 服務使用的型別、介面或結構。
+    - `preventSleep.ts`：服務層中的 `preventSleep` 模組，負責該主題下的具體實現。
+    - `PromptSuggestion/`：Prompt 建議與提示生成服務。
+      - `promptSuggestion.ts`：定義`PromptSuggestion` 服務的提示詞、模板或引導文案。
+      - `speculation.ts`：`PromptSuggestion` 服務中的 `speculation` 模組，負責該主題下的具體實現。
+    - `rateLimitMessages.ts`：處理服務層中的訊息構造、映射或渲染。
+    - `rateLimitMocking.ts`：服務層中的 `rateLimitMocking` 模組，負責該主題下的具體實現。
+    - `remoteManagedSettings/`：遠端託管設定同步服務。
+      - `index.ts`：匯出`remoteManagedSettings` 服務的公共入口。
+      - `securityCheck.tsx`：渲染`remoteManagedSettings` 服務中的 `securityCheck` 元件。
+      - `syncCache.ts`：`remoteManagedSettings` 服務中的 `syncCache` 模組，負責該主題下的具體實現。
+      - `syncCacheState.ts`：維護`remoteManagedSettings` 服務相關狀態。
+      - `types.ts`：定義`remoteManagedSettings` 服務使用的型別、介面或結構。
+    - `SessionMemory/`：會話 memory 服務。
+      - `prompts.ts`：定義`SessionMemory` 服務的提示詞、模板或引導文案。
+      - `sessionMemory.ts`：處理`SessionMemory` 服務中的會話狀態、會話資料或會話同步。
+      - `sessionMemoryUtils.ts`：提供`SessionMemory` 服務的輔助函式與通用邏輯。
+    - `settingsSync/`：設定同步服務。
+      - `index.ts`：匯出`settingsSync` 服務的公共入口。
+      - `types.ts`：定義`settingsSync` 服務使用的型別、介面或結構。
+    - `teamMemorySync/`：team memory 同步服務。
+      - `index.ts`：匯出`teamMemorySync` 服務的公共入口。
+      - `secretScanner.ts`：`teamMemorySync` 服務中的 `secretScanner` 模組，負責該主題下的具體實現。
+      - `teamMemSecretGuard.ts`：處理`teamMemorySync` 服務中的團隊協作或多 agent 協作邏輯。
+      - `types.ts`：定義`teamMemorySync` 服務使用的型別、介面或結構。
+      - `watcher.ts`：`teamMemorySync` 服務中的 `watcher` 模組，負責該主題下的具體實現。
+    - `tips/`：提示詞/使用提示服務。
+      - `tipHistory.ts`：處理`tips` 服務中的歷史記錄與回放。
+      - `tipRegistry.ts`：負責`tips` 服務的登錄檔或註冊流程。
+      - `tipScheduler.ts`：`tips` 服務中的 `tipScheduler` 模組，負責該主題下的具體實現。
+    - `tokenEstimation.ts`：服務層中的 `tokenEstimation` 模組，負責該主題下的具體實現。
+    - `tools/`：工具執行編排服務。
+      - `StreamingToolExecutor.ts`：`tools` 服務中的 `StreamingToolExecutor` 模組，負責該主題下的具體實現。
+      - `toolExecution.ts`：`tools` 服務中的 `toolExecution` 模組，負責該主題下的具體實現。
+      - `toolHooks.ts`：實現`tools` 服務相關的 hook 或 hook 輔助。
+      - `toolOrchestration.ts`：`tools` 服務中的 `toolOrchestration` 模組，負責該主題下的具體實現。
+    - `toolUseSummary/`：工具呼叫摘要服務。
+      - `toolUseSummaryGenerator.ts`：`toolUseSummary` 服務中的 `toolUseSummaryGenerator` 模組，負責該主題下的具體實現。
+    - `vcr.ts`：服務層中的 `vcr` 模組，負責該主題下的具體實現。
+    - `voice.ts`：服務層中的 `voice` 模組，負責該主題下的具體實現。
+    - `voiceKeyterms.ts`：服務層中的 `voiceKeyterms` 模組，負責該主題下的具體實現。
+    - `voiceStreamSTT.ts`：服務層中的 `voiceStreamSTT` 模組，負責該主題下的具體實現。
+  - `setup.ts`：全域性初始化邏輯，負責啟動前環境準備與檢查。
+  - `skills/`：skills 能力與 bundled 技能入口。
+    - `bundled/`：`bundled` 子目錄。
+      - `batch.ts`：`skills` 模組中的 `batch` 模組，負責該主題下的具體實現。
+      - `claudeApi.ts`：`skills` 模組中的 `claudeApi` 模組，負責該主題下的具體實現。
+      - `claudeApiContent.ts`：`skills` 模組中的 `claudeApiContent` 模組，負責該主題下的具體實現。
+      - `claudeInChrome.ts`：`skills` 模組中的 `claudeInChrome` 模組，負責該主題下的具體實現。
+      - `debug.ts`：`skills` 模組中的 `debug` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`skills` 模組的公共入口。
+      - `keybindings.ts`：`skills` 模組中的 `keybindings` 模組，負責該主題下的具體實現。
+      - `loop.ts`：`skills` 模組中的 `loop` 模組，負責該主題下的具體實現。
+      - `loremIpsum.ts`：`skills` 模組中的 `loremIpsum` 模組，負責該主題下的具體實現。
+      - `remember.ts`：`skills` 模組中的 `remember` 模組，負責該主題下的具體實現。
+      - `scheduleRemoteAgents.ts`：處理`skills` 模組中的遠端連線、橋接或跨端同步邏輯。
+      - `simplify.ts`：`skills` 模組中的 `simplify` 模組，負責該主題下的具體實現。
+      - `skillify.ts`：`skills` 模組中的 `skillify` 模組，負責該主題下的具體實現。
+      - `stuck.ts`：`skills` 模組中的 `stuck` 模組，負責該主題下的具體實現。
+      - `updateConfig.ts`：定義`skills` 模組的設定項與預設值。
+      - `verify.ts`：`skills` 模組中的 `verify` 模組，負責該主題下的具體實現。
+      - `verifyContent.ts`：`skills` 模組中的 `verifyContent` 模組，負責該主題下的具體實現。
+    - `bundledSkills.ts`：`skills` 模組中的 `bundledSkills` 模組，負責該主題下的具體實現。
+    - `loadSkillsDir.ts`：負責`skills` 模組的載入、發現或延遲初始化。
+    - `mcpSkillBuilders.ts`：處理`skills` 模組中的 MCP 整合邏輯。
+  - `state/`：全域性狀態倉庫與選擇器。
+    - `AppState.tsx`：維護全域性狀態相關狀態。
+    - `AppStateStore.ts`：維護全域性狀態的資料儲存或狀態倉庫。
+    - `onChangeAppState.ts`：維護全域性狀態相關狀態。
+    - `selectors.ts`：全域性狀態中的 `selectors` 模組，負責該主題下的具體實現。
+    - `store.ts`：維護全域性狀態的資料儲存或狀態倉庫。
+    - `teammateViewHelpers.ts`：提供全域性狀態的輔助函式與通用邏輯。
+  - `Task.ts`：任務抽象定義，提供任務系統通用介面或基類。
+  - `tasks/`：後臺任務型別與任務執行器。
+    - `DreamTask/`：`DreamTask` 任務目錄，封裝該任務型別的執行邏輯。
+      - `DreamTask.ts`：實現`DreamTask` 任務的任務邏輯。
+    - `InProcessTeammateTask/`：`InProcessTeammateTask` 任務目錄，封裝該任務型別的執行邏輯。
+      - `InProcessTeammateTask.tsx`：實現`InProcessTeammateTask` 任務的任務邏輯。
+      - `types.ts`：定義`InProcessTeammateTask` 任務使用的型別、介面或結構。
+    - `LocalAgentTask/`：`LocalAgentTask` 任務目錄，封裝該任務型別的執行邏輯。
+      - `LocalAgentTask.tsx`：實現`LocalAgentTask` 任務的任務邏輯。
+    - `LocalMainSessionTask.ts`：實現任務系統的任務邏輯。
+    - `LocalShellTask/`：`LocalShellTask` 任務目錄，封裝該任務型別的執行邏輯。
+      - `guards.ts`：`LocalShellTask` 任務中的 `guards` 模組，負責該主題下的具體實現。
+      - `killShellTasks.ts`：處理`LocalShellTask` 任務中的 shell 執行、解析或安全約束。
+      - `LocalShellTask.tsx`：實現`LocalShellTask` 任務的任務邏輯。
+    - `pillLabel.ts`：任務系統中的 `pillLabel` 模組，負責該主題下的具體實現。
+    - `RemoteAgentTask/`：`RemoteAgentTask` 任務目錄，封裝該任務型別的執行邏輯。
+      - `RemoteAgentTask.tsx`：實現`RemoteAgentTask` 任務的任務邏輯。
+    - `stopTask.ts`：實現任務系統的任務邏輯。
+    - `types.ts`：定義任務系統使用的型別、介面或結構。
+  - `tasks.ts`：任務系統公共入口，彙總任務型別與任務能力。
+  - `Tool.ts`：工具抽象定義，承載工具註冊、後設資料和呼叫約定。
+  - `tools/`：模型可呼叫工具與工具 UI。
+    - `AgentTool/`：`AgentTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `agentColorManager.ts`：管理`AgentTool` 工具的生命週期、狀態或協調流程。
+      - `agentDisplay.ts`：`AgentTool` 工具中的 `agentDisplay` 模組，負責該主題下的具體實現。
+      - `agentMemory.ts`：處理`AgentTool` 工具中的 memory 讀取、寫入或同步邏輯。
+      - `agentMemorySnapshot.ts`：處理`AgentTool` 工具中的 memory 讀取、寫入或同步邏輯。
+      - `AgentTool.tsx`：實現`AgentTool` 工具的核心工具邏輯。
+      - `agentToolUtils.ts`：提供`AgentTool` 工具的輔助函式與通用邏輯。
+      - `built-in/`：`built-in` 子目錄。
+        - `claudeCodeGuideAgent.ts`：`AgentTool` 工具中的 `claudeCodeGuideAgent` 模組，負責該主題下的具體實現。
+        - `exploreAgent.ts`：`AgentTool` 工具中的 `exploreAgent` 模組，負責該主題下的具體實現。
+        - `generalPurposeAgent.ts`：`AgentTool` 工具中的 `generalPurposeAgent` 模組，負責該主題下的具體實現。
+        - `planAgent.ts`：`AgentTool` 工具中的 `planAgent` 模組，負責該主題下的具體實現。
+        - `statuslineSetup.ts`：計算、展示或同步`AgentTool` 工具狀態。
+        - `verificationAgent.ts`：`AgentTool` 工具中的 `verificationAgent` 模組，負責該主題下的具體實現。
+      - `builtInAgents.ts`：`AgentTool` 工具中的 `builtInAgents` 模組，負責該主題下的具體實現。
+      - `constants.ts`：集中定義`AgentTool` 工具相關常量。
+      - `forkSubagent.ts`：`AgentTool` 工具中的 `forkSubagent` 模組，負責該主題下的具體實現。
+      - `loadAgentsDir.ts`：負責`AgentTool` 工具的載入、發現或延遲初始化。
+      - `prompt.ts`：定義`AgentTool` 工具的提示詞、模板或引導文案。
+      - `resumeAgent.ts`：`AgentTool` 工具中的 `resumeAgent` 模組，負責該主題下的具體實現。
+      - `runAgent.ts`：`AgentTool` 工具中的 `runAgent` 模組，負責該主題下的具體實現。
+      - `UI.tsx`：渲染`AgentTool` 工具的終端介面。
+    - `AskUserQuestionTool/`：`AskUserQuestionTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `AskUserQuestionTool.tsx`：實現`AskUserQuestionTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`AskUserQuestionTool` 工具的提示詞、模板或引導文案。
+    - `BashTool/`：`BashTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `bashCommandHelpers.ts`：提供`BashTool` 工具的輔助函式與通用邏輯。
+      - `bashPermissions.ts`：處理`BashTool` 工具中的權限決策、說明或橋接邏輯。
+      - `bashSecurity.ts`：處理`BashTool` 工具中的 shell 執行、解析或安全約束。
+      - `BashTool.tsx`：實現`BashTool` 工具的核心工具邏輯。
+      - `BashToolResultMessage.tsx`：渲染`BashTool` 工具中的訊息節點。
+      - `commandSemantics.ts`：`BashTool` 工具中的 `commandSemantics` 模組，負責該主題下的具體實現。
+      - `commentLabel.ts`：`BashTool` 工具中的 `commentLabel` 模組，負責該主題下的具體實現。
+      - `destructiveCommandWarning.ts`：給出`BashTool` 工具中的告警或風險提示。
+      - `modeValidation.ts`：負責`BashTool` 工具的驗證與約束檢查。
+      - `pathValidation.ts`：負責`BashTool` 工具的驗證與約束檢查。
+      - `prompt.ts`：定義`BashTool` 工具的提示詞、模板或引導文案。
+      - `readOnlyValidation.ts`：負責`BashTool` 工具的驗證與約束檢查。
+      - `sedEditParser.ts`：負責`BashTool` 工具的解析邏輯。
+      - `sedValidation.ts`：負責`BashTool` 工具的驗證與約束檢查。
+      - `shouldUseSandbox.ts`：`BashTool` 工具中的 `shouldUseSandbox` 模組，負責該主題下的具體實現。
+      - `toolName.ts`：`BashTool` 工具中的 `toolName` 模組，負責該主題下的具體實現。
+      - `UI.tsx`：渲染`BashTool` 工具的終端介面。
+      - `utils.ts`：提供`BashTool` 工具的輔助函式與通用邏輯。
+    - `BriefTool/`：`BriefTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `attachments.ts`：`BriefTool` 工具中的 `attachments` 模組，負責該主題下的具體實現。
+      - `BriefTool.ts`：實現`BriefTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`BriefTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`BriefTool` 工具的終端介面。
+      - `upload.ts`：`BriefTool` 工具中的 `upload` 模組，負責該主題下的具體實現。
+    - `ConfigTool/`：`ConfigTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `ConfigTool.ts`：實現`ConfigTool` 工具的核心工具邏輯。
+      - `constants.ts`：集中定義`ConfigTool` 工具相關常量。
+      - `prompt.ts`：定義`ConfigTool` 工具的提示詞、模板或引導文案。
+      - `supportedSettings.ts`：`ConfigTool` 工具中的 `supportedSettings` 模組，負責該主題下的具體實現。
+      - `UI.tsx`：渲染`ConfigTool` 工具的終端介面。
+    - `EnterPlanModeTool/`：`EnterPlanModeTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`EnterPlanModeTool` 工具相關常量。
+      - `EnterPlanModeTool.ts`：實現`EnterPlanModeTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`EnterPlanModeTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`EnterPlanModeTool` 工具的終端介面。
+    - `EnterWorktreeTool/`：`EnterWorktreeTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`EnterWorktreeTool` 工具相關常量。
+      - `EnterWorktreeTool.ts`：實現`EnterWorktreeTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`EnterWorktreeTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`EnterWorktreeTool` 工具的終端介面。
+    - `ExitPlanModeTool/`：`ExitPlanModeTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`ExitPlanModeTool` 工具相關常量。
+      - `ExitPlanModeV2Tool.ts`：實現`ExitPlanModeTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`ExitPlanModeTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`ExitPlanModeTool` 工具的終端介面。
+    - `ExitWorktreeTool/`：`ExitWorktreeTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`ExitWorktreeTool` 工具相關常量。
+      - `ExitWorktreeTool.ts`：實現`ExitWorktreeTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`ExitWorktreeTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`ExitWorktreeTool` 工具的終端介面。
+    - `FileEditTool/`：`FileEditTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`FileEditTool` 工具相關常量。
+      - `FileEditTool.ts`：實現`FileEditTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`FileEditTool` 工具的提示詞、模板或引導文案。
+      - `types.ts`：定義`FileEditTool` 工具使用的型別、介面或結構。
+      - `UI.tsx`：渲染`FileEditTool` 工具的終端介面。
+      - `utils.ts`：提供`FileEditTool` 工具的輔助函式與通用邏輯。
+    - `FileReadTool/`：`FileReadTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `FileReadTool.ts`：實現`FileReadTool` 工具的核心工具邏輯。
+      - `imageProcessor.ts`：`FileReadTool` 工具中的 `imageProcessor` 模組，負責該主題下的具體實現。
+      - `limits.ts`：`FileReadTool` 工具中的 `limits` 模組，負責該主題下的具體實現。
+      - `prompt.ts`：定義`FileReadTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`FileReadTool` 工具的終端介面。
+    - `FileWriteTool/`：`FileWriteTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `FileWriteTool.ts`：實現`FileWriteTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`FileWriteTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`FileWriteTool` 工具的終端介面。
+    - `GlobTool/`：`GlobTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `GlobTool.ts`：實現`GlobTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`GlobTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`GlobTool` 工具的終端介面。
+    - `GrepTool/`：`GrepTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `GrepTool.ts`：實現`GrepTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`GrepTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`GrepTool` 工具的終端介面。
+    - `ListMcpResourcesTool/`：`ListMcpResourcesTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `ListMcpResourcesTool.ts`：實現`ListMcpResourcesTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`ListMcpResourcesTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`ListMcpResourcesTool` 工具的終端介面。
+    - `LSPTool/`：`LSPTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `formatters.ts`：`LSPTool` 工具中的 `formatters` 模組，負責該主題下的具體實現。
+      - `LSPTool.ts`：實現`LSPTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`LSPTool` 工具的提示詞、模板或引導文案。
+      - `schemas.ts`：定義`LSPTool` 工具的資料 schema 或結構化約束。
+      - `symbolContext.ts`：定義`LSPTool` 工具的上下文物件或上下文元件。
+      - `UI.tsx`：渲染`LSPTool` 工具的終端介面。
+    - `McpAuthTool/`：`McpAuthTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `McpAuthTool.ts`：實現`McpAuthTool` 工具的核心工具邏輯。
+    - `MCPTool/`：`MCPTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `classifyForCollapse.ts`：`MCPTool` 工具中的 `classifyForCollapse` 模組，負責該主題下的具體實現。
+      - `MCPTool.ts`：實現`MCPTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`MCPTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`MCPTool` 工具的終端介面。
+    - `NotebookEditTool/`：`NotebookEditTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`NotebookEditTool` 工具相關常量。
+      - `NotebookEditTool.ts`：實現`NotebookEditTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`NotebookEditTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`NotebookEditTool` 工具的終端介面。
+    - `PowerShellTool/`：`PowerShellTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `clmTypes.ts`：定義`PowerShellTool` 工具使用的型別、介面或結構。
+      - `commandSemantics.ts`：`PowerShellTool` 工具中的 `commandSemantics` 模組，負責該主題下的具體實現。
+      - `commonParameters.ts`：`PowerShellTool` 工具中的 `commonParameters` 模組，負責該主題下的具體實現。
+      - `destructiveCommandWarning.ts`：給出`PowerShellTool` 工具中的告警或風險提示。
+      - `gitSafety.ts`：處理`PowerShellTool` 工具中的 Git 整合邏輯。
+      - `modeValidation.ts`：負責`PowerShellTool` 工具的驗證與約束檢查。
+      - `pathValidation.ts`：負責`PowerShellTool` 工具的驗證與約束檢查。
+      - `powershellPermissions.ts`：處理`PowerShellTool` 工具中的權限決策、說明或橋接邏輯。
+      - `powershellSecurity.ts`：處理`PowerShellTool` 工具中的 shell 執行、解析或安全約束。
+      - `PowerShellTool.tsx`：實現`PowerShellTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`PowerShellTool` 工具的提示詞、模板或引導文案。
+      - `readOnlyValidation.ts`：負責`PowerShellTool` 工具的驗證與約束檢查。
+      - `toolName.ts`：`PowerShellTool` 工具中的 `toolName` 模組，負責該主題下的具體實現。
+      - `UI.tsx`：渲染`PowerShellTool` 工具的終端介面。
+    - `ReadMcpResourceTool/`：`ReadMcpResourceTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `prompt.ts`：定義`ReadMcpResourceTool` 工具的提示詞、模板或引導文案。
+      - `ReadMcpResourceTool.ts`：實現`ReadMcpResourceTool` 工具的核心工具邏輯。
+      - `UI.tsx`：渲染`ReadMcpResourceTool` 工具的終端介面。
+    - `RemoteTriggerTool/`：`RemoteTriggerTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `prompt.ts`：定義`RemoteTriggerTool` 工具的提示詞、模板或引導文案。
+      - `RemoteTriggerTool.ts`：實現`RemoteTriggerTool` 工具的核心工具邏輯。
+      - `UI.tsx`：渲染`RemoteTriggerTool` 工具的終端介面。
+    - `REPLTool/`：`REPLTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`REPLTool` 工具相關常量。
+      - `primitiveTools.ts`：`REPLTool` 工具中的 `primitiveTools` 模組，負責該主題下的具體實現。
+    - `ScheduleCronTool/`：`ScheduleCronTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `CronCreateTool.ts`：實現`ScheduleCronTool` 工具的核心工具邏輯。
+      - `CronDeleteTool.ts`：實現`ScheduleCronTool` 工具的核心工具邏輯。
+      - `CronListTool.ts`：實現`ScheduleCronTool` 工具的核心工具邏輯。
+      - `prompt.ts`：定義`ScheduleCronTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`ScheduleCronTool` 工具的終端介面。
+    - `SendMessageTool/`：`SendMessageTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`SendMessageTool` 工具相關常量。
+      - `prompt.ts`：定義`SendMessageTool` 工具的提示詞、模板或引導文案。
+      - `SendMessageTool.ts`：實現`SendMessageTool` 工具的核心工具邏輯。
+      - `UI.tsx`：渲染`SendMessageTool` 工具的終端介面。
+    - `shared/`：`shared` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `gitOperationTracking.ts`：處理`shared` 工具中的 Git 整合邏輯。
+      - `spawnMultiAgent.ts`：`shared` 工具中的 `spawnMultiAgent` 模組，負責該主題下的具體實現。
+    - `SkillTool/`：`SkillTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`SkillTool` 工具相關常量。
+      - `prompt.ts`：定義`SkillTool` 工具的提示詞、模板或引導文案。
+      - `SkillTool.ts`：實現`SkillTool` 工具的核心工具邏輯。
+      - `UI.tsx`：渲染`SkillTool` 工具的終端介面。
+    - `SleepTool/`：`SleepTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `prompt.ts`：定義`SleepTool` 工具的提示詞、模板或引導文案。
+    - `SyntheticOutputTool/`：`SyntheticOutputTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `SyntheticOutputTool.ts`：實現`SyntheticOutputTool` 工具的核心工具邏輯。
+    - `TaskCreateTool/`：`TaskCreateTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`TaskCreateTool` 工具相關常量。
+      - `prompt.ts`：定義`TaskCreateTool` 工具的提示詞、模板或引導文案。
+      - `TaskCreateTool.ts`：實現`TaskCreateTool` 工具的核心工具邏輯。
+    - `TaskGetTool/`：`TaskGetTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`TaskGetTool` 工具相關常量。
+      - `prompt.ts`：定義`TaskGetTool` 工具的提示詞、模板或引導文案。
+      - `TaskGetTool.ts`：實現`TaskGetTool` 工具的核心工具邏輯。
+    - `TaskListTool/`：`TaskListTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`TaskListTool` 工具相關常量。
+      - `prompt.ts`：定義`TaskListTool` 工具的提示詞、模板或引導文案。
+      - `TaskListTool.ts`：實現`TaskListTool` 工具的核心工具邏輯。
+    - `TaskOutputTool/`：`TaskOutputTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`TaskOutputTool` 工具相關常量。
+      - `TaskOutputTool.tsx`：實現`TaskOutputTool` 工具的核心工具邏輯。
+    - `TaskStopTool/`：`TaskStopTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `prompt.ts`：定義`TaskStopTool` 工具的提示詞、模板或引導文案。
+      - `TaskStopTool.ts`：實現`TaskStopTool` 工具的核心工具邏輯。
+      - `UI.tsx`：渲染`TaskStopTool` 工具的終端介面。
+    - `TaskUpdateTool/`：`TaskUpdateTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`TaskUpdateTool` 工具相關常量。
+      - `prompt.ts`：定義`TaskUpdateTool` 工具的提示詞、模板或引導文案。
+      - `TaskUpdateTool.ts`：實現`TaskUpdateTool` 工具的核心工具邏輯。
+    - `TeamCreateTool/`：`TeamCreateTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`TeamCreateTool` 工具相關常量。
+      - `prompt.ts`：定義`TeamCreateTool` 工具的提示詞、模板或引導文案。
+      - `TeamCreateTool.ts`：實現`TeamCreateTool` 工具的核心工具邏輯。
+      - `UI.tsx`：渲染`TeamCreateTool` 工具的終端介面。
+    - `TeamDeleteTool/`：`TeamDeleteTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`TeamDeleteTool` 工具相關常量。
+      - `prompt.ts`：定義`TeamDeleteTool` 工具的提示詞、模板或引導文案。
+      - `TeamDeleteTool.ts`：實現`TeamDeleteTool` 工具的核心工具邏輯。
+      - `UI.tsx`：渲染`TeamDeleteTool` 工具的終端介面。
+    - `testing/`：`testing` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `TestingPermissionTool.tsx`：實現`testing` 工具的核心工具邏輯。
+    - `TodoWriteTool/`：`TodoWriteTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`TodoWriteTool` 工具相關常量。
+      - `prompt.ts`：定義`TodoWriteTool` 工具的提示詞、模板或引導文案。
+      - `TodoWriteTool.ts`：實現`TodoWriteTool` 工具的核心工具邏輯。
+    - `ToolSearchTool/`：`ToolSearchTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `constants.ts`：集中定義`ToolSearchTool` 工具相關常量。
+      - `prompt.ts`：定義`ToolSearchTool` 工具的提示詞、模板或引導文案。
+      - `ToolSearchTool.ts`：實現`ToolSearchTool` 工具的核心工具邏輯。
+    - `utils.ts`：提供工具系統的輔助函式與通用邏輯。
+    - `WebFetchTool/`：`WebFetchTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `preapproved.ts`：`WebFetchTool` 工具中的 `preapproved` 模組，負責該主題下的具體實現。
+      - `prompt.ts`：定義`WebFetchTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`WebFetchTool` 工具的終端介面。
+      - `utils.ts`：提供`WebFetchTool` 工具的輔助函式與通用邏輯。
+      - `WebFetchTool.ts`：實現`WebFetchTool` 工具的核心工具邏輯。
+    - `WebSearchTool/`：`WebSearchTool` 工具目錄，包含核心邏輯、提示詞、UI 和輔助常量。
+      - `prompt.ts`：定義`WebSearchTool` 工具的提示詞、模板或引導文案。
+      - `UI.tsx`：渲染`WebSearchTool` 工具的終端介面。
+      - `WebSearchTool.ts`：實現`WebSearchTool` 工具的核心工具邏輯。
+  - `tools.ts`：工具系統公共入口，彙總內建工具及其裝配邏輯。
+  - `types/`：跨模組複用的資料型別。
+    - `command.ts`：型別定義模組中的 `command` 模組，負責該主題下的具體實現。
+    - `generated/`：生成程式碼與生成的協議型別。
+      - `events_mono/`：生成程式碼與生成的協議型別。
+        - `claude_code/`：生成程式碼與生成的協議型別。
+          - `v1/`：生成程式碼與生成的協議型別。
+            - `claude_code_internal_event.ts`：型別定義模組中的 `claude_code_internal_event` 模組，負責該主題下的具體實現。
+        - `common/`：生成程式碼與生成的協議型別。
+          - `v1/`：生成程式碼與生成的協議型別。
+            - `auth.ts`：處理型別定義模組中的認證、授權或憑證邏輯。
+        - `growthbook/`：生成程式碼與生成的協議型別。
+          - `v1/`：生成程式碼與生成的協議型別。
+            - `growthbook_experiment_event.ts`：型別定義模組中的 `growthbook_experiment_event` 模組，負責該主題下的具體實現。
+      - `google/`：生成程式碼與生成的協議型別。
+        - `protobuf/`：生成程式碼與生成的協議型別。
+          - `timestamp.ts`：型別定義模組中的 `timestamp` 模組，負責該主題下的具體實現。
+    - `hooks.ts`：實現型別定義模組相關的 hook 或 hook 輔助。
+    - `ids.ts`：型別定義模組中的 `ids` 模組，負責該主題下的具體實現。
+    - `logs.ts`：型別定義模組中的 `logs` 模組，負責該主題下的具體實現。
+    - `permissions.ts`：處理型別定義模組中的權限決策、說明或橋接邏輯。
+    - `plugin.ts`：處理型別定義模組中的外掛載入、管理或驗證邏輯。
+    - `textInputTypes.ts`：定義型別定義模組使用的型別、介面或結構。
+  - `upstreamproxy/`：上游代理與 relay 邏輯。
+    - `relay.ts`：`upstreamproxy` 模組中的 `relay` 模組，負責該主題下的具體實現。
+    - `upstreamproxy.ts`：`upstreamproxy` 模組中的 `upstreamproxy` 模組，負責該主題下的具體實現。
+  - `utils/`：通用基礎設施、平臺適配與輔助函式。
+    - `abortController.ts`：通用輔助模組中的 `abortController` 模組，負責該主題下的具體實現。
+    - `activityManager.ts`：管理通用輔助模組的生命週期、狀態或協調流程。
+    - `advisor.ts`：通用輔助模組中的 `advisor` 模組，負責該主題下的具體實現。
+    - `agentContext.ts`：定義通用輔助模組的上下文物件或上下文元件。
+    - `agenticSessionSearch.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `agentId.ts`：通用輔助模組中的 `agentId` 模組，負責該主題下的具體實現。
+    - `agentSwarmsEnabled.ts`：處理通用輔助模組中的團隊協作或多 agent 協作邏輯。
+    - `analyzeContext.ts`：定義通用輔助模組的上下文物件或上下文元件。
+    - `ansiToPng.ts`：通用輔助模組中的 `ansiToPng` 模組，負責該主題下的具體實現。
+    - `ansiToSvg.ts`：通用輔助模組中的 `ansiToSvg` 模組，負責該主題下的具體實現。
+    - `api.ts`：通用輔助模組中的 `api` 模組，負責該主題下的具體實現。
+    - `apiPreconnect.ts`：通用輔助模組中的 `apiPreconnect` 模組，負責該主題下的具體實現。
+    - `appleTerminalBackup.ts`：通用輔助模組中的 `appleTerminalBackup` 模組，負責該主題下的具體實現。
+    - `argumentSubstitution.ts`：通用輔助模組中的 `argumentSubstitution` 模組，負責該主題下的具體實現。
+    - `array.ts`：通用輔助模組中的 `array` 模組，負責該主題下的具體實現。
+    - `asciicast.ts`：通用輔助模組中的 `asciicast` 模組，負責該主題下的具體實現。
+    - `attachments.ts`：通用輔助模組中的 `attachments` 模組，負責該主題下的具體實現。
+    - `attribution.ts`：通用輔助模組中的 `attribution` 模組，負責該主題下的具體實現。
+    - `auth.ts`：處理通用輔助模組中的認證、授權或憑證邏輯。
+    - `authFileDescriptor.ts`：處理通用輔助模組中的認證、授權或憑證邏輯。
+    - `authPortable.ts`：處理通用輔助模組中的認證、授權或憑證邏輯。
+    - `autoModeDenials.ts`：通用輔助模組中的 `autoModeDenials` 模組，負責該主題下的具體實現。
+    - `autoRunIssue.tsx`：渲染通用輔助模組中的 `autoRunIssue` 元件。
+    - `autoUpdater.ts`：負責通用輔助模組的更新流程。
+    - `aws.ts`：通用輔助模組中的 `aws` 模組，負責該主題下的具體實現。
+    - `awsAuthStatusManager.ts`：管理通用輔助模組的生命週期、狀態或協調流程。
+    - `background/`：後臺流程與遠端後臺輔助。
+      - `remote/`：`remote` 子目錄。
+        - `preconditions.ts`：`background` 輔助模組中的 `preconditions` 模組，負責該主題下的具體實現。
+        - `remoteSession.ts`：處理`background` 輔助模組中的會話狀態、會話資料或會話同步。
+    - `backgroundHousekeeping.ts`：通用輔助模組中的 `backgroundHousekeeping` 模組，負責該主題下的具體實現。
+    - `bash/`：Bash 解析、命令規格與補全邏輯。
+      - `ast.ts`：`bash` 輔助模組中的 `ast` 模組，負責該主題下的具體實現。
+      - `bashParser.ts`：負責`bash` 輔助模組的解析邏輯。
+      - `bashPipeCommand.ts`：處理`bash` 輔助模組中的 shell 執行、解析或安全約束。
+      - `commands.ts`：`bash` 輔助模組中的 `commands` 模組，負責該主題下的具體實現。
+      - `heredoc.ts`：`bash` 輔助模組中的 `heredoc` 模組，負責該主題下的具體實現。
+      - `ParsedCommand.ts`：負責`bash` 輔助模組的解析邏輯。
+      - `parser.ts`：負責`bash` 輔助模組的解析邏輯。
+      - `prefix.ts`：`bash` 輔助模組中的 `prefix` 模組，負責該主題下的具體實現。
+      - `registry.ts`：負責`bash` 輔助模組的登錄檔或註冊流程。
+      - `shellCompletion.ts`：處理`bash` 輔助模組中的 shell 執行、解析或安全約束。
+      - `shellPrefix.ts`：處理`bash` 輔助模組中的 shell 執行、解析或安全約束。
+      - `shellQuote.ts`：處理`bash` 輔助模組中的 shell 執行、解析或安全約束。
+      - `shellQuoting.ts`：處理`bash` 輔助模組中的 shell 執行、解析或安全約束。
+      - `ShellSnapshot.ts`：處理`bash` 輔助模組中的 shell 執行、解析或安全約束。
+      - `specs/`：`specs` 子目錄。
+        - `alias.ts`：`bash` 輔助模組中的 `alias` 模組，負責該主題下的具體實現。
+        - `index.ts`：匯出`bash` 輔助模組的公共入口。
+        - `nohup.ts`：`bash` 輔助模組中的 `nohup` 模組，負責該主題下的具體實現。
+        - `pyright.ts`：`bash` 輔助模組中的 `pyright` 模組，負責該主題下的具體實現。
+        - `sleep.ts`：`bash` 輔助模組中的 `sleep` 模組，負責該主題下的具體實現。
+        - `srun.ts`：`bash` 輔助模組中的 `srun` 模組，負責該主題下的具體實現。
+        - `time.ts`：`bash` 輔助模組中的 `time` 模組，負責該主題下的具體實現。
+        - `timeout.ts`：`bash` 輔助模組中的 `timeout` 模組，負責該主題下的具體實現。
+      - `treeSitterAnalysis.ts`：`bash` 輔助模組中的 `treeSitterAnalysis` 模組，負責該主題下的具體實現。
+    - `betas.ts`：通用輔助模組中的 `betas` 模組，負責該主題下的具體實現。
+    - `billing.ts`：通用輔助模組中的 `billing` 模組，負責該主題下的具體實現。
+    - `binaryCheck.ts`：通用輔助模組中的 `binaryCheck` 模組，負責該主題下的具體實現。
+    - `browser.ts`：通用輔助模組中的 `browser` 模組，負責該主題下的具體實現。
+    - `bufferedWriter.ts`：通用輔助模組中的 `bufferedWriter` 模組，負責該主題下的具體實現。
+    - `bundledMode.ts`：定義通用輔助模組中的模式列舉或模式切換邏輯。
+    - `caCerts.ts`：通用輔助模組中的 `caCerts` 模組，負責該主題下的具體實現。
+    - `caCertsConfig.ts`：定義通用輔助模組的設定項與預設值。
+    - `cachePaths.ts`：通用輔助模組中的 `cachePaths` 模組，負責該主題下的具體實現。
+    - `CircularBuffer.ts`：通用輔助模組中的 `CircularBuffer` 模組，負責該主題下的具體實現。
+    - `classifierApprovals.ts`：通用輔助模組中的 `classifierApprovals` 模組，負責該主題下的具體實現。
+    - `classifierApprovalsHook.ts`：實現通用輔助模組相關的 hook 或 hook 輔助。
+    - `claudeCodeHints.ts`：通用輔助模組中的 `claudeCodeHints` 模組，負責該主題下的具體實現。
+    - `claudeDesktop.ts`：通用輔助模組中的 `claudeDesktop` 模組，負責該主題下的具體實現。
+    - `claudeInChrome/`：Claude in Chrome 整合邏輯。
+      - `chromeNativeHost.ts`：`claudeInChrome` 輔助模組中的 `chromeNativeHost` 模組，負責該主題下的具體實現。
+      - `common.ts`：`claudeInChrome` 輔助模組中的 `common` 模組，負責該主題下的具體實現。
+      - `mcpServer.ts`：實現`claudeInChrome` 輔助模組的服務端或本地服務封裝。
+      - `prompt.ts`：定義`claudeInChrome` 輔助模組的提示詞、模板或引導文案。
+      - `setup.ts`：`claudeInChrome` 輔助模組中的 `setup` 模組，負責該主題下的具體實現。
+      - `setupPortable.ts`：`claudeInChrome` 輔助模組中的 `setupPortable` 模組，負責該主題下的具體實現。
+      - `toolRendering.tsx`：渲染`claudeInChrome` 輔助模組中的 `toolRendering` 元件。
+    - `claudemd.ts`：通用輔助模組中的 `claudemd` 模組，負責該主題下的具體實現。
+    - `cleanup.ts`：通用輔助模組中的 `cleanup` 模組，負責該主題下的具體實現。
+    - `cleanupRegistry.ts`：負責通用輔助模組的登錄檔或註冊流程。
+    - `cliArgs.ts`：通用輔助模組中的 `cliArgs` 模組，負責該主題下的具體實現。
+    - `cliHighlight.ts`：通用輔助模組中的 `cliHighlight` 模組，負責該主題下的具體實現。
+    - `codeIndexing.ts`：通用輔助模組中的 `codeIndexing` 模組，負責該主題下的具體實現。
+    - `collapseBackgroundBashNotifications.ts`：處理通用輔助模組中的 shell 執行、解析或安全約束。
+    - `collapseHookSummaries.ts`：實現通用輔助模組相關的 hook 或 hook 輔助。
+    - `collapseReadSearch.ts`：處理通用輔助模組中的搜尋、過濾或召回邏輯。
+    - `collapseTeammateShutdowns.ts`：處理通用輔助模組中的團隊協作或多 agent 協作邏輯。
+    - `combinedAbortSignal.ts`：通用輔助模組中的 `combinedAbortSignal` 模組，負責該主題下的具體實現。
+    - `commandLifecycle.ts`：通用輔助模組中的 `commandLifecycle` 模組，負責該主題下的具體實現。
+    - `commitAttribution.ts`：通用輔助模組中的 `commitAttribution` 模組，負責該主題下的具體實現。
+    - `completionCache.ts`：通用輔助模組中的 `completionCache` 模組，負責該主題下的具體實現。
+    - `computerUse/`：computer use 原生橋接與執行控制。
+      - `appNames.ts`：`computerUse` 輔助模組中的 `appNames` 模組，負責該主題下的具體實現。
+      - `cleanup.ts`：`computerUse` 輔助模組中的 `cleanup` 模組，負責該主題下的具體實現。
+      - `common.ts`：`computerUse` 輔助模組中的 `common` 模組，負責該主題下的具體實現。
+      - `computerUseLock.ts`：`computerUse` 輔助模組中的 `computerUseLock` 模組，負責該主題下的具體實現。
+      - `drainRunLoop.ts`：`computerUse` 輔助模組中的 `drainRunLoop` 模組，負責該主題下的具體實現。
+      - `escHotkey.ts`：`computerUse` 輔助模組中的 `escHotkey` 模組，負責該主題下的具體實現。
+      - `executor.ts`：`computerUse` 輔助模組中的 `executor` 模組，負責該主題下的具體實現。
+      - `gates.ts`：`computerUse` 輔助模組中的 `gates` 模組，負責該主題下的具體實現。
+      - `hostAdapter.ts`：作為`computerUse` 輔助模組與外部能力之間的適配層。
+      - `inputLoader.ts`：負責`computerUse` 輔助模組的載入、發現或延遲初始化。
+      - `mcpServer.ts`：實現`computerUse` 輔助模組的服務端或本地服務封裝。
+      - `setup.ts`：`computerUse` 輔助模組中的 `setup` 模組，負責該主題下的具體實現。
+      - `swiftLoader.ts`：負責`computerUse` 輔助模組的載入、發現或延遲初始化。
+      - `toolRendering.tsx`：渲染`computerUse` 輔助模組中的 `toolRendering` 元件。
+      - `wrapper.tsx`：渲染`computerUse` 輔助模組中的 `wrapper` 元件。
+    - `concurrentSessions.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `config.ts`：定義通用輔助模組的設定項與預設值。
+    - `configConstants.ts`：集中定義通用輔助模組相關常量。
+    - `contentArray.ts`：通用輔助模組中的 `contentArray` 模組，負責該主題下的具體實現。
+    - `context.ts`：通用輔助模組中的 `context` 模組，負責該主題下的具體實現。
+    - `contextAnalysis.ts`：通用輔助模組中的 `contextAnalysis` 模組，負責該主題下的具體實現。
+    - `contextSuggestions.ts`：通用輔助模組中的 `contextSuggestions` 模組，負責該主題下的具體實現。
+    - `controlMessageCompat.ts`：處理通用輔助模組中的訊息構造、映射或渲染。
+    - `conversationRecovery.ts`：通用輔助模組中的 `conversationRecovery` 模組，負責該主題下的具體實現。
+    - `cron.ts`：處理通用輔助模組中的 cron 排程或計劃任務邏輯。
+    - `cronJitterConfig.ts`：定義通用輔助模組的設定項與預設值。
+    - `cronScheduler.ts`：處理通用輔助模組中的 cron 排程或計劃任務邏輯。
+    - `cronTasks.ts`：處理通用輔助模組中的 cron 排程或計劃任務邏輯。
+    - `cronTasksLock.ts`：處理通用輔助模組中的 cron 排程或計劃任務邏輯。
+    - `crossProjectResume.ts`：通用輔助模組中的 `crossProjectResume` 模組，負責該主題下的具體實現。
+    - `crypto.ts`：通用輔助模組中的 `crypto` 模組，負責該主題下的具體實現。
+    - `Cursor.ts`：通用輔助模組中的 `Cursor` 模組，負責該主題下的具體實現。
+    - `cwd.ts`：通用輔助模組中的 `cwd` 模組，負責該主題下的具體實現。
+    - `debug.ts`：通用輔助模組中的 `debug` 模組，負責該主題下的具體實現。
+    - `debugFilter.ts`：通用輔助模組中的 `debugFilter` 模組，負責該主題下的具體實現。
+    - `deepLink/`：深鏈解析、註冊與終端拉起。
+      - `banner.ts`：`deepLink` 輔助模組中的 `banner` 模組，負責該主題下的具體實現。
+      - `parseDeepLink.ts`：負責`deepLink` 輔助模組的解析邏輯。
+      - `protocolHandler.ts`：`deepLink` 輔助模組中的 `protocolHandler` 模組，負責該主題下的具體實現。
+      - `registerProtocol.ts`：負責`deepLink` 輔助模組的登錄檔或註冊流程。
+      - `terminalLauncher.ts`：`deepLink` 輔助模組中的 `terminalLauncher` 模組，負責該主題下的具體實現。
+      - `terminalPreference.ts`：`deepLink` 輔助模組中的 `terminalPreference` 模組，負責該主題下的具體實現。
+    - `desktopDeepLink.ts`：通用輔助模組中的 `desktopDeepLink` 模組，負責該主題下的具體實現。
+    - `detectRepository.ts`：通用輔助模組中的 `detectRepository` 模組，負責該主題下的具體實現。
+    - `diagLogs.ts`：通用輔助模組中的 `diagLogs` 模組，負責該主題下的具體實現。
+    - `diff.ts`：處理通用輔助模組中的 diff 計算、展示或格式化。
+    - `directMemberMessage.ts`：渲染通用輔助模組中的訊息節點。
+    - `displayTags.ts`：通用輔助模組中的 `displayTags` 模組，負責該主題下的具體實現。
+    - `doctorContextWarnings.ts`：通用輔助模組中的 `doctorContextWarnings` 模組，負責該主題下的具體實現。
+    - `doctorDiagnostic.ts`：通用輔助模組中的 `doctorDiagnostic` 模組，負責該主題下的具體實現。
+    - `dxt/`：dxt 打包/壓縮輔助。
+      - `helpers.ts`：提供`dxt` 輔助模組的輔助函式與通用邏輯。
+      - `zip.ts`：`dxt` 輔助模組中的 `zip` 模組，負責該主題下的具體實現。
+    - `earlyInput.ts`：通用輔助模組中的 `earlyInput` 模組，負責該主題下的具體實現。
+    - `editor.ts`：通用輔助模組中的 `editor` 模組，負責該主題下的具體實現。
+    - `effort.ts`：通用輔助模組中的 `effort` 模組，負責該主題下的具體實現。
+    - `embeddedTools.ts`：通用輔助模組中的 `embeddedTools` 模組，負責該主題下的具體實現。
+    - `env.ts`：通用輔助模組中的 `env` 模組，負責該主題下的具體實現。
+    - `envDynamic.ts`：通用輔助模組中的 `envDynamic` 模組，負責該主題下的具體實現。
+    - `envUtils.ts`：提供通用輔助模組的輔助函式與通用邏輯。
+    - `envValidation.ts`：負責通用輔助模組的驗證與約束檢查。
+    - `errorLogSink.ts`：通用輔助模組中的 `errorLogSink` 模組，負責該主題下的具體實現。
+    - `errors.ts`：通用輔助模組中的 `errors` 模組，負責該主題下的具體實現。
+    - `exampleCommands.ts`：通用輔助模組中的 `exampleCommands` 模組，負責該主題下的具體實現。
+    - `execFileNoThrow.ts`：通用輔助模組中的 `execFileNoThrow` 模組，負責該主題下的具體實現。
+    - `execFileNoThrowPortable.ts`：通用輔助模組中的 `execFileNoThrowPortable` 模組，負責該主題下的具體實現。
+    - `execSyncWrapper.ts`：封裝通用輔助模組的外層邊界或包裝邏輯。
+    - `exportRenderer.tsx`：渲染通用輔助模組中的 `exportRenderer` 元件。
+    - `extraUsage.ts`：通用輔助模組中的 `extraUsage` 模組，負責該主題下的具體實現。
+    - `fastMode.ts`：定義通用輔助模組中的模式列舉或模式切換邏輯。
+    - `file.ts`：通用輔助模組中的 `file` 模組，負責該主題下的具體實現。
+    - `fileHistory.ts`：處理通用輔助模組中的歷史記錄與回放。
+    - `fileOperationAnalytics.ts`：通用輔助模組中的 `fileOperationAnalytics` 模組，負責該主題下的具體實現。
+    - `filePersistence/`：檔案級持久化與輸出掃描。
+      - `filePersistence.ts`：`filePersistence` 輔助模組中的 `filePersistence` 模組，負責該主題下的具體實現。
+      - `outputsScanner.ts`：處理`filePersistence` 輔助模組中的輸出格式化或輸出落盤邏輯。
+    - `fileRead.ts`：通用輔助模組中的 `fileRead` 模組，負責該主題下的具體實現。
+    - `fileReadCache.ts`：通用輔助模組中的 `fileReadCache` 模組，負責該主題下的具體實現。
+    - `fileStateCache.ts`：通用輔助模組中的 `fileStateCache` 模組，負責該主題下的具體實現。
+    - `findExecutable.ts`：通用輔助模組中的 `findExecutable` 模組，負責該主題下的具體實現。
+    - `fingerprint.ts`：通用輔助模組中的 `fingerprint` 模組，負責該主題下的具體實現。
+    - `forkedAgent.ts`：通用輔助模組中的 `forkedAgent` 模組，負責該主題下的具體實現。
+    - `format.ts`：通用輔助模組中的 `format` 模組，負責該主題下的具體實現。
+    - `formatBriefTimestamp.ts`：通用輔助模組中的 `formatBriefTimestamp` 模組，負責該主題下的具體實現。
+    - `fpsTracker.ts`：通用輔助模組中的 `fpsTracker` 模組，負責該主題下的具體實現。
+    - `frontmatterParser.ts`：負責通用輔助模組的解析邏輯。
+    - `fsOperations.ts`：通用輔助模組中的 `fsOperations` 模組，負責該主題下的具體實現。
+    - `fullscreen.ts`：通用輔助模組中的 `fullscreen` 模組，負責該主題下的具體實現。
+    - `generatedFiles.ts`：通用輔助模組中的 `generatedFiles` 模組，負責該主題下的具體實現。
+    - `generators.ts`：通用輔助模組中的 `generators` 模組，負責該主題下的具體實現。
+    - `genericProcessUtils.ts`：提供通用輔助模組的輔助函式與通用邏輯。
+    - `getWorktreePaths.ts`：通用輔助模組中的 `getWorktreePaths` 模組，負責該主題下的具體實現。
+    - `getWorktreePathsPortable.ts`：通用輔助模組中的 `getWorktreePathsPortable` 模組，負責該主題下的具體實現。
+    - `ghPrStatus.ts`：計算、展示或同步通用輔助模組狀態。
+    - `git/`：Git 讀寫、解析與檔案系統適配。
+      - `gitConfigParser.ts`：負責`git` 輔助模組的解析邏輯。
+      - `gitFilesystem.ts`：處理`git` 輔助模組中的 Git 整合邏輯。
+      - `gitignore.ts`：處理`git` 輔助模組中的 Git 整合邏輯。
+    - `git.ts`：處理通用輔助模組中的 Git 整合邏輯。
+    - `gitDiff.ts`：處理通用輔助模組中的 diff 計算、展示或格式化。
+    - `github/`：GitHub 整合輔助。
+      - `ghAuthStatus.ts`：計算、展示或同步`github` 輔助模組狀態。
+    - `githubRepoPathMapping.ts`：處理通用輔助模組中的 Git 整合邏輯。
+    - `gitSettings.ts`：處理通用輔助模組中的 Git 整合邏輯。
+    - `glob.ts`：通用輔助模組中的 `glob` 模組，負責該主題下的具體實現。
+    - `gracefulShutdown.ts`：通用輔助模組中的 `gracefulShutdown` 模組，負責該主題下的具體實現。
+    - `groupToolUses.ts`：通用輔助模組中的 `groupToolUses` 模組，負責該主題下的具體實現。
+    - `handlePromptSubmit.ts`：定義通用輔助模組的提示詞、模板或引導文案。
+    - `hash.ts`：通用輔助模組中的 `hash` 模組，負責該主題下的具體實現。
+    - `headlessProfiler.ts`：通用輔助模組中的 `headlessProfiler` 模組，負責該主題下的具體實現。
+    - `heapDumpService.ts`：通用輔助模組中的 `heapDumpService` 模組，負責該主題下的具體實現。
+    - `heatmap.ts`：通用輔助模組中的 `heatmap` 模組，負責該主題下的具體實現。
+    - `highlightMatch.tsx`：渲染通用輔助模組中的 `highlightMatch` 元件。
+    - `hooks/`：hook 執行、註冊與 hook 配置管理。
+      - `apiQueryHookHelper.ts`：提供`hooks` 輔助模組的輔助函式與通用邏輯。
+      - `AsyncHookRegistry.ts`：負責`hooks` 輔助模組的登錄檔或註冊流程。
+      - `execAgentHook.ts`：實現`hooks` 輔助模組相關的 hook 或 hook 輔助。
+      - `execHttpHook.ts`：實現`hooks` 輔助模組相關的 hook 或 hook 輔助。
+      - `execPromptHook.ts`：實現`hooks` 輔助模組相關的 hook 或 hook 輔助。
+      - `fileChangedWatcher.ts`：`hooks` 輔助模組中的 `fileChangedWatcher` 模組，負責該主題下的具體實現。
+      - `hookEvents.ts`：實現`hooks` 輔助模組相關的 hook 或 hook 輔助。
+      - `hookHelpers.ts`：提供`hooks` 輔助模組的輔助函式與通用邏輯。
+      - `hooksConfigManager.ts`：管理`hooks` 輔助模組的生命週期、狀態或協調流程。
+      - `hooksConfigSnapshot.ts`：實現`hooks` 輔助模組相關的 hook 或 hook 輔助。
+      - `hooksSettings.ts`：實現`hooks` 輔助模組相關的 hook 或 hook 輔助。
+      - `postSamplingHooks.ts`：實現`hooks` 輔助模組相關的 hook 或 hook 輔助。
+      - `registerFrontmatterHooks.ts`：負責`hooks` 輔助模組的登錄檔或註冊流程。
+      - `registerSkillHooks.ts`：負責`hooks` 輔助模組的登錄檔或註冊流程。
+      - `sessionHooks.ts`：實現`hooks` 輔助模組相關的 hook 或 hook 輔助。
+      - `skillImprovement.ts`：`hooks` 輔助模組中的 `skillImprovement` 模組，負責該主題下的具體實現。
+      - `ssrfGuard.ts`：`hooks` 輔助模組中的 `ssrfGuard` 模組，負責該主題下的具體實現。
+    - `hooks.ts`：實現通用輔助模組相關的 hook 或 hook 輔助。
+    - `horizontalScroll.ts`：通用輔助模組中的 `horizontalScroll` 模組，負責該主題下的具體實現。
+    - `http.ts`：通用輔助模組中的 `http` 模組，負責該主題下的具體實現。
+    - `hyperlink.ts`：通用輔助模組中的 `hyperlink` 模組，負責該主題下的具體實現。
+    - `ide.ts`：通用輔助模組中的 `ide` 模組，負責該主題下的具體實現。
+    - `idePathConversion.ts`：通用輔助模組中的 `idePathConversion` 模組，負責該主題下的具體實現。
+    - `idleTimeout.ts`：通用輔助模組中的 `idleTimeout` 模組，負責該主題下的具體實現。
+    - `imagePaste.ts`：通用輔助模組中的 `imagePaste` 模組，負責該主題下的具體實現。
+    - `imageResizer.ts`：通用輔助模組中的 `imageResizer` 模組，負責該主題下的具體實現。
+    - `imageStore.ts`：維護通用輔助模組的資料儲存或狀態倉庫。
+    - `imageValidation.ts`：負責通用輔助模組的驗證與約束檢查。
+    - `immediateCommand.ts`：通用輔助模組中的 `immediateCommand` 模組，負責該主題下的具體實現。
+    - `ink.ts`：通用輔助模組中的 `ink` 模組，負責該主題下的具體實現。
+    - `inProcessTeammateHelpers.ts`：提供通用輔助模組的輔助函式與通用邏輯。
+    - `intl.ts`：通用輔助模組中的 `intl` 模組，負責該主題下的具體實現。
+    - `iTermBackup.ts`：通用輔助模組中的 `iTermBackup` 模組，負責該主題下的具體實現。
+    - `jetbrains.ts`：通用輔助模組中的 `jetbrains` 模組，負責該主題下的具體實現。
+    - `json.ts`：通用輔助模組中的 `json` 模組，負責該主題下的具體實現。
+    - `jsonRead.ts`：通用輔助模組中的 `jsonRead` 模組，負責該主題下的具體實現。
+    - `keyboardShortcuts.ts`：通用輔助模組中的 `keyboardShortcuts` 模組，負責該主題下的具體實現。
+    - `lazySchema.ts`：定義通用輔助模組的資料 schema 或結構化約束。
+    - `listSessionsImpl.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `localInstaller.ts`：通用輔助模組中的 `localInstaller` 模組，負責該主題下的具體實現。
+    - `lockfile.ts`：通用輔助模組中的 `lockfile` 模組，負責該主題下的具體實現。
+    - `log.ts`：通用輔助模組中的 `log` 模組，負責該主題下的具體實現。
+    - `logoV2Utils.ts`：提供通用輔助模組的輔助函式與通用邏輯。
+    - `mailbox.ts`：通用輔助模組中的 `mailbox` 模組，負責該主題下的具體實現。
+    - `managedEnv.ts`：通用輔助模組中的 `managedEnv` 模組，負責該主題下的具體實現。
+    - `managedEnvConstants.ts`：集中定義通用輔助模組相關常量。
+    - `markdown.ts`：通用輔助模組中的 `markdown` 模組，負責該主題下的具體實現。
+    - `markdownConfigLoader.ts`：負責通用輔助模組的載入、發現或延遲初始化。
+    - `mcp/`：MCP 輔助解析、驗證和輸出持久化。
+      - `dateTimeParser.ts`：負責`mcp` 輔助模組的解析邏輯。
+      - `elicitationValidation.ts`：負責`mcp` 輔助模組的驗證與約束檢查。
+    - `mcpInstructionsDelta.ts`：處理通用輔助模組中的 MCP 整合邏輯。
+    - `mcpOutputStorage.ts`：處理通用輔助模組中的 MCP 整合邏輯。
+    - `mcpValidation.ts`：負責通用輔助模組的驗證與約束檢查。
+    - `mcpWebSocketTransport.ts`：實現通用輔助模組的傳輸層。
+    - `memoize.ts`：通用輔助模組中的 `memoize` 模組，負責該主題下的具體實現。
+    - `memory/`：memory 版本與型別輔助。
+      - `types.ts`：定義`memory` 輔助模組使用的型別、介面或結構。
+      - `versions.ts`：`memory` 輔助模組中的 `versions` 模組，負責該主題下的具體實現。
+    - `memoryFileDetection.ts`：處理通用輔助模組中的 memory 讀取、寫入或同步邏輯。
+    - `messagePredicates.ts`：處理通用輔助模組中的訊息構造、映射或渲染。
+    - `messageQueueManager.ts`：管理通用輔助模組的生命週期、狀態或協調流程。
+    - `messages/`：訊息映射與系統初始化訊息。
+      - `mappers.ts`：`messages` 輔助模組中的 `mappers` 模組，負責該主題下的具體實現。
+      - `systemInit.ts`：`messages` 輔助模組中的 `systemInit` 模組，負責該主題下的具體實現。
+    - `messages.ts`：處理通用輔助模組中的訊息構造、映射或渲染。
+    - `model/`：模型配置、能力、別名和驗證。
+      - `agent.ts`：`model` 輔助模組中的 `agent` 模組，負責該主題下的具體實現。
+      - `aliases.ts`：`model` 輔助模組中的 `aliases` 模組，負責該主題下的具體實現。
+      - `antModels.ts`：處理`model` 輔助模組中的模型選擇、模型能力或模型映射。
+      - `bedrock.ts`：`model` 輔助模組中的 `bedrock` 模組，負責該主題下的具體實現。
+      - `check1mAccess.ts`：`model` 輔助模組中的 `check1mAccess` 模組，負責該主題下的具體實現。
+      - `configs.ts`：`model` 輔助模組中的 `configs` 模組，負責該主題下的具體實現。
+      - `contextWindowUpgradeCheck.ts`：`model` 輔助模組中的 `contextWindowUpgradeCheck` 模組，負責該主題下的具體實現。
+      - `deprecation.ts`：`model` 輔助模組中的 `deprecation` 模組，負責該主題下的具體實現。
+      - `model.ts`：處理`model` 輔助模組中的模型選擇、模型能力或模型映射。
+      - `modelAllowlist.ts`：處理`model` 輔助模組中的模型選擇、模型能力或模型映射。
+      - `modelCapabilities.ts`：處理`model` 輔助模組中的模型選擇、模型能力或模型映射。
+      - `modelOptions.ts`：處理`model` 輔助模組中的模型選擇、模型能力或模型映射。
+      - `modelStrings.ts`：處理`model` 輔助模組中的模型選擇、模型能力或模型映射。
+      - `modelSupportOverrides.ts`：處理`model` 輔助模組中的模型選擇、模型能力或模型映射。
+      - `providers.ts`：`model` 輔助模組中的 `providers` 模組，負責該主題下的具體實現。
+      - `validateModel.ts`：負責`model` 輔助模組的驗證與約束檢查。
+    - `modelCost.ts`：處理通用輔助模組中的模型選擇、模型能力或模型映射。
+    - `modifiers.ts`：通用輔助模組中的 `modifiers` 模組，負責該主題下的具體實現。
+    - `mtls.ts`：通用輔助模組中的 `mtls` 模組，負責該主題下的具體實現。
+    - `nativeInstaller/`：原生依賴下載安裝與鎖管理。
+      - `download.ts`：`nativeInstaller` 輔助模組中的 `download` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`nativeInstaller` 輔助模組的公共入口。
+      - `installer.ts`：`nativeInstaller` 輔助模組中的 `installer` 模組，負責該主題下的具體實現。
+      - `packageManagers.ts`：`nativeInstaller` 輔助模組中的 `packageManagers` 模組，負責該主題下的具體實現。
+      - `pidLock.ts`：`nativeInstaller` 輔助模組中的 `pidLock` 模組，負責該主題下的具體實現。
+    - `notebook.ts`：通用輔助模組中的 `notebook` 模組，負責該主題下的具體實現。
+    - `objectGroupBy.ts`：通用輔助模組中的 `objectGroupBy` 模組，負責該主題下的具體實現。
+    - `pasteStore.ts`：維護通用輔助模組的資料儲存或狀態倉庫。
+    - `path.ts`：通用輔助模組中的 `path` 模組，負責該主題下的具體實現。
+    - `pdf.ts`：通用輔助模組中的 `pdf` 模組，負責該主題下的具體實現。
+    - `pdfUtils.ts`：提供通用輔助模組的輔助函式與通用邏輯。
+    - `peerAddress.ts`：通用輔助模組中的 `peerAddress` 模組，負責該主題下的具體實現。
+    - `permissions/`：權限規則、分類器和權限流轉。
+      - `autoModeState.ts`：維護`permissions` 輔助模組相關狀態。
+      - `bashClassifier.ts`：處理`permissions` 輔助模組中的 shell 執行、解析或安全約束。
+      - `bypassPermissionsKillswitch.ts`：處理`permissions` 輔助模組中的權限決策、說明或橋接邏輯。
+      - `classifierDecision.ts`：`permissions` 輔助模組中的 `classifierDecision` 模組，負責該主題下的具體實現。
+      - `classifierShared.ts`：`permissions` 輔助模組中的 `classifierShared` 模組，負責該主題下的具體實現。
+      - `dangerousPatterns.ts`：`permissions` 輔助模組中的 `dangerousPatterns` 模組，負責該主題下的具體實現。
+      - `denialTracking.ts`：`permissions` 輔助模組中的 `denialTracking` 模組，負責該主題下的具體實現。
+      - `filesystem.ts`：`permissions` 輔助模組中的 `filesystem` 模組，負責該主題下的具體實現。
+      - `getNextPermissionMode.ts`：定義`permissions` 輔助模組中的模式列舉或模式切換邏輯。
+      - `pathValidation.ts`：負責`permissions` 輔助模組的驗證與約束檢查。
+      - `permissionExplainer.ts`：處理`permissions` 輔助模組中的權限決策、說明或橋接邏輯。
+      - `PermissionMode.ts`：定義`permissions` 輔助模組中的模式列舉或模式切換邏輯。
+      - `PermissionPromptToolResultSchema.ts`：定義`permissions` 輔助模組的資料 schema 或結構化約束。
+      - `PermissionResult.ts`：處理`permissions` 輔助模組中的權限決策、說明或橋接邏輯。
+      - `PermissionRule.ts`：處理`permissions` 輔助模組中的權限決策、說明或橋接邏輯。
+      - `permissionRuleParser.ts`：負責`permissions` 輔助模組的解析邏輯。
+      - `permissions.ts`：處理`permissions` 輔助模組中的權限決策、說明或橋接邏輯。
+      - `permissionSetup.ts`：處理`permissions` 輔助模組中的權限決策、說明或橋接邏輯。
+      - `permissionsLoader.ts`：負責`permissions` 輔助模組的載入、發現或延遲初始化。
+      - `PermissionUpdate.ts`：處理`permissions` 輔助模組中的權限決策、說明或橋接邏輯。
+      - `PermissionUpdateSchema.ts`：定義`permissions` 輔助模組的資料 schema 或結構化約束。
+      - `shadowedRuleDetection.ts`：`permissions` 輔助模組中的 `shadowedRuleDetection` 模組，負責該主題下的具體實現。
+      - `shellRuleMatching.ts`：處理`permissions` 輔助模組中的 shell 執行、解析或安全約束。
+      - `yoloClassifier.ts`：`permissions` 輔助模組中的 `yoloClassifier` 模組，負責該主題下的具體實現。
+    - `planModeV2.ts`：通用輔助模組中的 `planModeV2` 模組，負責該主題下的具體實現。
+    - `plans.ts`：通用輔助模組中的 `plans` 模組，負責該主題下的具體實現。
+    - `platform.ts`：通用輔助模組中的 `platform` 模組，負責該主題下的具體實現。
+    - `plugins/`：外掛載入、驗證、市場、安裝與更新。
+      - `addDirPluginSettings.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `cacheUtils.ts`：提供`plugins` 輔助模組的輔助函式與通用邏輯。
+      - `dependencyResolver.ts`：`plugins` 輔助模組中的 `dependencyResolver` 模組，負責該主題下的具體實現。
+      - `fetchTelemetry.ts`：處理`plugins` 輔助模組中的遙測、Tracing 或埋點邏輯。
+      - `gitAvailability.ts`：處理`plugins` 輔助模組中的 Git 整合邏輯。
+      - `headlessPluginInstall.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `hintRecommendation.ts`：`plugins` 輔助模組中的 `hintRecommendation` 模組，負責該主題下的具體實現。
+      - `installCounts.ts`：`plugins` 輔助模組中的 `installCounts` 模組，負責該主題下的具體實現。
+      - `installedPluginsManager.ts`：管理`plugins` 輔助模組的生命週期、狀態或協調流程。
+      - `loadPluginAgents.ts`：負責`plugins` 輔助模組的載入、發現或延遲初始化。
+      - `loadPluginCommands.ts`：負責`plugins` 輔助模組的載入、發現或延遲初始化。
+      - `loadPluginHooks.ts`：負責`plugins` 輔助模組的載入、發現或延遲初始化。
+      - `loadPluginOutputStyles.ts`：負責`plugins` 輔助模組的載入、發現或延遲初始化。
+      - `lspPluginIntegration.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `lspRecommendation.ts`：`plugins` 輔助模組中的 `lspRecommendation` 模組，負責該主題下的具體實現。
+      - `managedPlugins.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `marketplaceHelpers.ts`：提供`plugins` 輔助模組的輔助函式與通用邏輯。
+      - `marketplaceManager.ts`：管理`plugins` 輔助模組的生命週期、狀態或協調流程。
+      - `mcpbHandler.ts`：處理`plugins` 輔助模組中的 MCP 整合邏輯。
+      - `mcpPluginIntegration.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `officialMarketplace.ts`：`plugins` 輔助模組中的 `officialMarketplace` 模組，負責該主題下的具體實現。
+      - `officialMarketplaceGcs.ts`：`plugins` 輔助模組中的 `officialMarketplaceGcs` 模組，負責該主題下的具體實現。
+      - `officialMarketplaceStartupCheck.ts`：`plugins` 輔助模組中的 `officialMarketplaceStartupCheck` 模組，負責該主題下的具體實現。
+      - `orphanedPluginFilter.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `parseMarketplaceInput.ts`：負責`plugins` 輔助模組的解析邏輯。
+      - `performStartupChecks.tsx`：渲染`plugins` 輔助模組中的 `performStartupChecks` 元件。
+      - `pluginAutoupdate.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `pluginBlocklist.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `pluginDirectories.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `pluginFlagging.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `pluginIdentifier.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `pluginInstallationHelpers.ts`：提供`plugins` 輔助模組的輔助函式與通用邏輯。
+      - `pluginLoader.ts`：負責`plugins` 輔助模組的載入、發現或延遲初始化。
+      - `pluginOptionsStorage.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `pluginPolicy.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `pluginStartupCheck.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `pluginVersioning.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `reconciler.ts`：`plugins` 輔助模組中的 `reconciler` 模組，負責該主題下的具體實現。
+      - `refresh.ts`：`plugins` 輔助模組中的 `refresh` 模組，負責該主題下的具體實現。
+      - `schemas.ts`：定義`plugins` 輔助模組的資料 schema 或結構化約束。
+      - `validatePlugin.ts`：負責`plugins` 輔助模組的驗證與約束檢查。
+      - `walkPluginMarkdown.ts`：處理`plugins` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `zipCache.ts`：`plugins` 輔助模組中的 `zipCache` 模組，負責該主題下的具體實現。
+      - `zipCacheAdapters.ts`：`plugins` 輔助模組中的 `zipCacheAdapters` 模組，負責該主題下的具體實現。
+    - `powershell/`：PowerShell 解析與靜態字首規則。
+      - `dangerousCmdlets.ts`：`powershell` 輔助模組中的 `dangerousCmdlets` 模組，負責該主題下的具體實現。
+      - `parser.ts`：負責`powershell` 輔助模組的解析邏輯。
+      - `staticPrefix.ts`：`powershell` 輔助模組中的 `staticPrefix` 模組，負責該主題下的具體實現。
+    - `preflightChecks.tsx`：渲染通用輔助模組中的 `preflightChecks` 元件。
+    - `privacyLevel.ts`：通用輔助模組中的 `privacyLevel` 模組，負責該主題下的具體實現。
+    - `process.ts`：通用輔助模組中的 `process` 模組，負責該主題下的具體實現。
+    - `processUserInput/`：使用者輸入分流與命令/文本處理。
+      - `processBashCommand.tsx`：處理`processUserInput` 輔助模組中的 shell 執行、解析或安全約束。
+      - `processSlashCommand.tsx`：渲染`processUserInput` 輔助模組中的 `processSlashCommand` 元件。
+      - `processTextPrompt.ts`：定義`processUserInput` 輔助模組的提示詞、模板或引導文案。
+      - `processUserInput.ts`：`processUserInput` 輔助模組中的 `processUserInput` 模組，負責該主題下的具體實現。
+    - `profilerBase.ts`：通用輔助模組中的 `profilerBase` 模組，負責該主題下的具體實現。
+    - `promptCategory.ts`：通用輔助模組中的 `promptCategory` 模組，負責該主題下的具體實現。
+    - `promptEditor.ts`：通用輔助模組中的 `promptEditor` 模組，負責該主題下的具體實現。
+    - `promptShellExecution.ts`：定義通用輔助模組的提示詞、模板或引導文案。
+    - `proxy.ts`：通用輔助模組中的 `proxy` 模組，負責該主題下的具體實現。
+    - `queryContext.ts`：定義通用輔助模組的上下文物件或上下文元件。
+    - `QueryGuard.ts`：通用輔助模組中的 `QueryGuard` 模組，負責該主題下的具體實現。
+    - `queryHelpers.ts`：提供通用輔助模組的輔助函式與通用邏輯。
+    - `queryProfiler.ts`：通用輔助模組中的 `queryProfiler` 模組，負責該主題下的具體實現。
+    - `queueProcessor.ts`：通用輔助模組中的 `queueProcessor` 模組，負責該主題下的具體實現。
+    - `readEditContext.ts`：定義通用輔助模組的上下文物件或上下文元件。
+    - `readFileInRange.ts`：通用輔助模組中的 `readFileInRange` 模組，負責該主題下的具體實現。
+    - `releaseNotes.ts`：通用輔助模組中的 `releaseNotes` 模組，負責該主題下的具體實現。
+    - `renderOptions.ts`：通用輔助模組中的 `renderOptions` 模組，負責該主題下的具體實現。
+    - `ripgrep.ts`：通用輔助模組中的 `ripgrep` 模組，負責該主題下的具體實現。
+    - `sandbox/`：sandbox 適配與 sandbox UI 輔助。
+      - `sandbox-adapter.ts`：作為`sandbox` 輔助模組與外部能力之間的適配層。
+      - `sandbox-ui-utils.ts`：提供`sandbox` 輔助模組的輔助函式與通用邏輯。
+    - `sanitization.ts`：通用輔助模組中的 `sanitization` 模組，負責該主題下的具體實現。
+    - `screenshotClipboard.ts`：通用輔助模組中的 `screenshotClipboard` 模組，負責該主題下的具體實現。
+    - `sdkEventQueue.ts`：通用輔助模組中的 `sdkEventQueue` 模組，負責該主題下的具體實現。
+    - `secureStorage/`：安全儲存和 macOS Keychain 適配。
+      - `fallbackStorage.ts`：`secureStorage` 輔助模組中的 `fallbackStorage` 模組，負責該主題下的具體實現。
+      - `index.ts`：匯出`secureStorage` 輔助模組的公共入口。
+      - `keychainPrefetch.ts`：`secureStorage` 輔助模組中的 `keychainPrefetch` 模組，負責該主題下的具體實現。
+      - `macOsKeychainHelpers.ts`：提供`secureStorage` 輔助模組的輔助函式與通用邏輯。
+      - `macOsKeychainStorage.ts`：`secureStorage` 輔助模組中的 `macOsKeychainStorage` 模組，負責該主題下的具體實現。
+      - `plainTextStorage.ts`：`secureStorage` 輔助模組中的 `plainTextStorage` 模組，負責該主題下的具體實現。
+    - `semanticBoolean.ts`：通用輔助模組中的 `semanticBoolean` 模組，負責該主題下的具體實現。
+    - `semanticNumber.ts`：通用輔助模組中的 `semanticNumber` 模組，負責該主題下的具體實現。
+    - `semver.ts`：通用輔助模組中的 `semver` 模組，負責該主題下的具體實現。
+    - `sequential.ts`：通用輔助模組中的 `sequential` 模組，負責該主題下的具體實現。
+    - `sessionActivity.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `sessionEnvironment.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `sessionEnvVars.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `sessionFileAccessHooks.ts`：實現通用輔助模組相關的 hook 或 hook 輔助。
+    - `sessionIngressAuth.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `sessionRestore.ts`：維護通用輔助模組的資料儲存或狀態倉庫。
+    - `sessionStart.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `sessionState.ts`：維護通用輔助模組相關狀態。
+    - `sessionStorage.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `sessionStoragePortable.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `sessionTitle.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `sessionUrl.ts`：處理通用輔助模組中的會話狀態、會話資料或會話同步。
+    - `set.ts`：通用輔助模組中的 `set` 模組，負責該主題下的具體實現。
+    - `settings/`：設定載入、驗證、快取與託管策略。
+      - `allErrors.ts`：`settings` 輔助模組中的 `allErrors` 模組，負責該主題下的具體實現。
+      - `applySettingsChange.ts`：`settings` 輔助模組中的 `applySettingsChange` 模組，負責該主題下的具體實現。
+      - `changeDetector.ts`：`settings` 輔助模組中的 `changeDetector` 模組，負責該主題下的具體實現。
+      - `constants.ts`：集中定義`settings` 輔助模組相關常量。
+      - `internalWrites.ts`：`settings` 輔助模組中的 `internalWrites` 模組，負責該主題下的具體實現。
+      - `managedPath.ts`：`settings` 輔助模組中的 `managedPath` 模組，負責該主題下的具體實現。
+      - `mdm/`：`mdm` 子目錄。
+        - `constants.ts`：集中定義`settings` 輔助模組相關常量。
+        - `rawRead.ts`：`settings` 輔助模組中的 `rawRead` 模組，負責該主題下的具體實現。
+        - `settings.ts`：`settings` 輔助模組中的 `settings` 模組，負責該主題下的具體實現。
+      - `permissionValidation.ts`：負責`settings` 輔助模組的驗證與約束檢查。
+      - `pluginOnlyPolicy.ts`：處理`settings` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `schemaOutput.ts`：處理`settings` 輔助模組中的輸出格式化或輸出落盤邏輯。
+      - `settings.ts`：`settings` 輔助模組中的 `settings` 模組，負責該主題下的具體實現。
+      - `settingsCache.ts`：`settings` 輔助模組中的 `settingsCache` 模組，負責該主題下的具體實現。
+      - `toolValidationConfig.ts`：定義`settings` 輔助模組的設定項與預設值。
+      - `types.ts`：定義`settings` 輔助模組使用的型別、介面或結構。
+      - `validateEditTool.ts`：負責`settings` 輔助模組的驗證與約束檢查。
+      - `validation.ts`：負責`settings` 輔助模組的驗證與約束檢查。
+      - `validationTips.ts`：`settings` 輔助模組中的 `validationTips` 模組，負責該主題下的具體實現。
+    - `shell/`：shell provider、檢測和只讀驗證。
+      - `bashProvider.ts`：提供`shell` 輔助模組的 provider 實現。
+      - `outputLimits.ts`：處理`shell` 輔助模組中的輸出格式化或輸出落盤邏輯。
+      - `powershellDetection.ts`：處理`shell` 輔助模組中的 shell 執行、解析或安全約束。
+      - `powershellProvider.ts`：提供`shell` 輔助模組的 provider 實現。
+      - `prefix.ts`：`shell` 輔助模組中的 `prefix` 模組，負責該主題下的具體實現。
+      - `readOnlyCommandValidation.ts`：負責`shell` 輔助模組的驗證與約束檢查。
+      - `resolveDefaultShell.ts`：處理`shell` 輔助模組中的 shell 執行、解析或安全約束。
+      - `shellProvider.ts`：提供`shell` 輔助模組的 provider 實現。
+      - `shellToolUtils.ts`：提供`shell` 輔助模組的輔助函式與通用邏輯。
+      - `specPrefix.ts`：`shell` 輔助模組中的 `specPrefix` 模組，負責該主題下的具體實現。
+    - `Shell.ts`：處理通用輔助模組中的 shell 執行、解析或安全約束。
+    - `ShellCommand.ts`：處理通用輔助模組中的 shell 執行、解析或安全約束。
+    - `shellConfig.ts`：定義通用輔助模組的設定項與預設值。
+    - `sideQuery.ts`：通用輔助模組中的 `sideQuery` 模組，負責該主題下的具體實現。
+    - `sideQuestion.ts`：通用輔助模組中的 `sideQuestion` 模組，負責該主題下的具體實現。
+    - `signal.ts`：通用輔助模組中的 `signal` 模組，負責該主題下的具體實現。
+    - `sinks.ts`：通用輔助模組中的 `sinks` 模組，負責該主題下的具體實現。
+    - `skills/`：skills 檢測與技能變更輔助。
+      - `skillChangeDetector.ts`：`skills` 輔助模組中的 `skillChangeDetector` 模組，負責該主題下的具體實現。
+    - `slashCommandParsing.ts`：通用輔助模組中的 `slashCommandParsing` 模組，負責該主題下的具體實現。
+    - `sleep.ts`：通用輔助模組中的 `sleep` 模組，負責該主題下的具體實現。
+    - `sliceAnsi.ts`：通用輔助模組中的 `sliceAnsi` 模組，負責該主題下的具體實現。
+    - `slowOperations.ts`：通用輔助模組中的 `slowOperations` 模組，負責該主題下的具體實現。
+    - `standaloneAgent.ts`：通用輔助模組中的 `standaloneAgent` 模組，負責該主題下的具體實現。
+    - `startupProfiler.ts`：通用輔助模組中的 `startupProfiler` 模組，負責該主題下的具體實現。
+    - `staticRender.tsx`：渲染通用輔助模組中的 `staticRender` 元件。
+    - `stats.ts`：通用輔助模組中的 `stats` 模組，負責該主題下的具體實現。
+    - `statsCache.ts`：通用輔助模組中的 `statsCache` 模組，負責該主題下的具體實現。
+    - `status.tsx`：計算、展示或同步通用輔助模組狀態。
+    - `statusNoticeDefinitions.tsx`：計算、展示或同步通用輔助模組狀態。
+    - `statusNoticeHelpers.ts`：提供通用輔助模組的輔助函式與通用邏輯。
+    - `stream.ts`：通用輔助模組中的 `stream` 模組，負責該主題下的具體實現。
+    - `streamJsonStdoutGuard.ts`：通用輔助模組中的 `streamJsonStdoutGuard` 模組，負責該主題下的具體實現。
+    - `streamlinedTransform.ts`：通用輔助模組中的 `streamlinedTransform` 模組，負責該主題下的具體實現。
+    - `stringUtils.ts`：提供通用輔助模組的輔助函式與通用邏輯。
+    - `subprocessEnv.ts`：通用輔助模組中的 `subprocessEnv` 模組，負責該主題下的具體實現。
+    - `suggestions/`：命令、目錄、歷史等建議補全。
+      - `commandSuggestions.ts`：`suggestions` 輔助模組中的 `commandSuggestions` 模組，負責該主題下的具體實現。
+      - `directoryCompletion.ts`：`suggestions` 輔助模組中的 `directoryCompletion` 模組，負責該主題下的具體實現。
+      - `shellHistoryCompletion.ts`：處理`suggestions` 輔助模組中的歷史記錄與回放。
+      - `skillUsageTracking.ts`：`suggestions` 輔助模組中的 `skillUsageTracking` 模組，負責該主題下的具體實現。
+      - `slackChannelSuggestions.ts`：`suggestions` 輔助模組中的 `slackChannelSuggestions` 模組，負責該主題下的具體實現。
+    - `swarm/`：多 agent/swarm 後端與權限同步。
+      - `backends/`：`backends` 子目錄。
+        - `detection.ts`：`swarm` 輔助模組中的 `detection` 模組，負責該主題下的具體實現。
+        - `InProcessBackend.ts`：`swarm` 輔助模組中的 `InProcessBackend` 模組，負責該主題下的具體實現。
+        - `it2Setup.ts`：`swarm` 輔助模組中的 `it2Setup` 模組，負責該主題下的具體實現。
+        - `ITermBackend.ts`：`swarm` 輔助模組中的 `ITermBackend` 模組，負責該主題下的具體實現。
+        - `PaneBackendExecutor.ts`：`swarm` 輔助模組中的 `PaneBackendExecutor` 模組，負責該主題下的具體實現。
+        - `registry.ts`：負責`swarm` 輔助模組的登錄檔或註冊流程。
+        - `teammateModeSnapshot.ts`：處理`swarm` 輔助模組中的團隊協作或多 agent 協作邏輯。
+        - `TmuxBackend.ts`：`swarm` 輔助模組中的 `TmuxBackend` 模組，負責該主題下的具體實現。
+        - `types.ts`：定義`swarm` 輔助模組使用的型別、介面或結構。
+      - `constants.ts`：集中定義`swarm` 輔助模組相關常量。
+      - `inProcessRunner.ts`：`swarm` 輔助模組中的 `inProcessRunner` 模組，負責該主題下的具體實現。
+      - `It2SetupPrompt.tsx`：定義`swarm` 輔助模組的提示詞、模板或引導文案。
+      - `leaderPermissionBridge.ts`：處理`swarm` 輔助模組中的權限決策、說明或橋接邏輯。
+      - `permissionSync.ts`：處理`swarm` 輔助模組中的權限決策、說明或橋接邏輯。
+      - `reconnection.ts`：`swarm` 輔助模組中的 `reconnection` 模組，負責該主題下的具體實現。
+      - `spawnInProcess.ts`：`swarm` 輔助模組中的 `spawnInProcess` 模組，負責該主題下的具體實現。
+      - `spawnUtils.ts`：提供`swarm` 輔助模組的輔助函式與通用邏輯。
+      - `teamHelpers.ts`：提供`swarm` 輔助模組的輔助函式與通用邏輯。
+      - `teammateInit.ts`：處理`swarm` 輔助模組中的團隊協作或多 agent 協作邏輯。
+      - `teammateLayoutManager.ts`：管理`swarm` 輔助模組的生命週期、狀態或協調流程。
+      - `teammateModel.ts`：處理`swarm` 輔助模組中的模型選擇、模型能力或模型映射。
+      - `teammatePromptAddendum.ts`：處理`swarm` 輔助模組中的團隊協作或多 agent 協作邏輯。
+    - `systemDirectories.ts`：通用輔助模組中的 `systemDirectories` 模組，負責該主題下的具體實現。
+    - `systemPrompt.ts`：定義通用輔助模組的提示詞、模板或引導文案。
+    - `systemPromptType.ts`：通用輔助模組中的 `systemPromptType` 模組，負責該主題下的具體實現。
+    - `systemTheme.ts`：處理通用輔助模組中的主題、配色或外觀設定。
+    - `taggedId.ts`：通用輔助模組中的 `taggedId` 模組，負責該主題下的具體實現。
+    - `task/`：任務輸出、格式化與 SDK 進度輔助。
+      - `diskOutput.ts`：處理`task` 輔助模組中的輸出格式化或輸出落盤邏輯。
+      - `framework.ts`：`task` 輔助模組中的 `framework` 模組，負責該主題下的具體實現。
+      - `outputFormatting.ts`：處理`task` 輔助模組中的輸出格式化或輸出落盤邏輯。
+      - `sdkProgress.ts`：`task` 輔助模組中的 `sdkProgress` 模組，負責該主題下的具體實現。
+      - `TaskOutput.ts`：處理`task` 輔助模組中的任務裝配、狀態或輸出邏輯。
+    - `tasks.ts`：處理通用輔助模組中的任務裝配、狀態或輸出邏輯。
+    - `teamDiscovery.ts`：處理通用輔助模組中的團隊協作或多 agent 協作邏輯。
+    - `teammate.ts`：處理通用輔助模組中的團隊協作或多 agent 協作邏輯。
+    - `teammateContext.ts`：定義通用輔助模組的上下文物件或上下文元件。
+    - `teammateMailbox.ts`：處理通用輔助模組中的團隊協作或多 agent 協作邏輯。
+    - `teamMemoryOps.ts`：處理通用輔助模組中的 memory 讀取、寫入或同步邏輯。
+    - `telemetry/`：遙測、Tracing 與匯出鏈路。
+      - `betaSessionTracing.ts`：處理`telemetry` 輔助模組中的會話狀態、會話資料或會話同步。
+      - `bigqueryExporter.ts`：`telemetry` 輔助模組中的 `bigqueryExporter` 模組，負責該主題下的具體實現。
+      - `events.ts`：`telemetry` 輔助模組中的 `events` 模組，負責該主題下的具體實現。
+      - `instrumentation.ts`：`telemetry` 輔助模組中的 `instrumentation` 模組，負責該主題下的具體實現。
+      - `logger.ts`：`telemetry` 輔助模組中的 `logger` 模組，負責該主題下的具體實現。
+      - `perfettoTracing.ts`：`telemetry` 輔助模組中的 `perfettoTracing` 模組，負責該主題下的具體實現。
+      - `pluginTelemetry.ts`：處理`telemetry` 輔助模組中的外掛載入、管理或驗證邏輯。
+      - `sessionTracing.ts`：處理`telemetry` 輔助模組中的會話狀態、會話資料或會話同步。
+      - `skillLoadedEvent.ts`：`telemetry` 輔助模組中的 `skillLoadedEvent` 模組，負責該主題下的具體實現。
+    - `telemetryAttributes.ts`：處理通用輔助模組中的遙測、Tracing 或埋點邏輯。
+    - `teleport/`：teleport 環境選擇與打包傳輸。
+      - `api.ts`：`teleport` 輔助模組中的 `api` 模組，負責該主題下的具體實現。
+      - `environments.ts`：`teleport` 輔助模組中的 `environments` 模組，負責該主題下的具體實現。
+      - `environmentSelection.ts`：`teleport` 輔助模組中的 `environmentSelection` 模組，負責該主題下的具體實現。
+      - `gitBundle.ts`：處理`teleport` 輔助模組中的 Git 整合邏輯。
+    - `teleport.tsx`：渲染通用輔助模組中的 `teleport` 元件。
+    - `tempfile.ts`：通用輔助模組中的 `tempfile` 模組，負責該主題下的具體實現。
+    - `terminal.ts`：通用輔助模組中的 `terminal` 模組，負責該主題下的具體實現。
+    - `terminalPanel.ts`：通用輔助模組中的 `terminalPanel` 模組，負責該主題下的具體實現。
+    - `textHighlighting.ts`：通用輔助模組中的 `textHighlighting` 模組，負責該主題下的具體實現。
+    - `theme.ts`：處理通用輔助模組中的主題、配色或外觀設定。
+    - `thinking.ts`：通用輔助模組中的 `thinking` 模組，負責該主題下的具體實現。
+    - `timeouts.ts`：通用輔助模組中的 `timeouts` 模組，負責該主題下的具體實現。
+    - `tmuxSocket.ts`：通用輔助模組中的 `tmuxSocket` 模組，負責該主題下的具體實現。
+    - `todo/`：todo 結構定義。
+      - `types.ts`：定義`todo` 輔助模組使用的型別、介面或結構。
+    - `tokenBudget.ts`：通用輔助模組中的 `tokenBudget` 模組，負責該主題下的具體實現。
+    - `tokens.ts`：通用輔助模組中的 `tokens` 模組，負責該主題下的具體實現。
+    - `toolErrors.ts`：通用輔助模組中的 `toolErrors` 模組，負責該主題下的具體實現。
+    - `toolPool.ts`：通用輔助模組中的 `toolPool` 模組，負責該主題下的具體實現。
+    - `toolResultStorage.ts`：通用輔助模組中的 `toolResultStorage` 模組，負責該主題下的具體實現。
+    - `toolSchemaCache.ts`：通用輔助模組中的 `toolSchemaCache` 模組，負責該主題下的具體實現。
+    - `toolSearch.ts`：處理通用輔助模組中的搜尋、過濾或召回邏輯。
+    - `transcriptSearch.ts`：處理通用輔助模組中的搜尋、過濾或召回邏輯。
+    - `treeify.ts`：通用輔助模組中的 `treeify` 模組，負責該主題下的具體實現。
+    - `truncate.ts`：通用輔助模組中的 `truncate` 模組，負責該主題下的具體實現。
+    - `ultraplan/`：ultraplan / CCR 輔助邏輯。
+      - `ccrSession.ts`：處理`ultraplan` 輔助模組中的會話狀態、會話資料或會話同步。
+      - `keyword.ts`：`ultraplan` 輔助模組中的 `keyword` 模組，負責該主題下的具體實現。
+    - `unaryLogging.ts`：通用輔助模組中的 `unaryLogging` 模組，負責該主題下的具體實現。
+    - `undercover.ts`：通用輔助模組中的 `undercover` 模組，負責該主題下的具體實現。
+    - `user.ts`：通用輔助模組中的 `user` 模組，負責該主題下的具體實現。
+    - `userAgent.ts`：通用輔助模組中的 `userAgent` 模組，負責該主題下的具體實現。
+    - `userPromptKeywords.ts`：通用輔助模組中的 `userPromptKeywords` 模組，負責該主題下的具體實現。
+    - `uuid.ts`：通用輔助模組中的 `uuid` 模組，負責該主題下的具體實現。
+    - `warningHandler.ts`：通用輔助模組中的 `warningHandler` 模組，負責該主題下的具體實現。
+    - `which.ts`：通用輔助模組中的 `which` 模組，負責該主題下的具體實現。
+    - `windowsPaths.ts`：通用輔助模組中的 `windowsPaths` 模組，負責該主題下的具體實現。
+    - `withResolvers.ts`：通用輔助模組中的 `withResolvers` 模組，負責該主題下的具體實現。
+    - `words.ts`：通用輔助模組中的 `words` 模組，負責該主題下的具體實現。
+    - `workloadContext.ts`：定義通用輔助模組的上下文物件或上下文元件。
+    - `worktree.ts`：通用輔助模組中的 `worktree` 模組，負責該主題下的具體實現。
+    - `worktreeModeEnabled.ts`：通用輔助模組中的 `worktreeModeEnabled` 模組，負責該主題下的具體實現。
+    - `xdg.ts`：通用輔助模組中的 `xdg` 模組，負責該主題下的具體實現。
+    - `xml.ts`：通用輔助模組中的 `xml` 模組，負責該主題下的具體實現。
+    - `yaml.ts`：通用輔助模組中的 `yaml` 模組，負責該主題下的具體實現。
+    - `zodToJsonSchema.ts`：定義通用輔助模組的資料 schema 或結構化約束。
+  - `vim/`：Vim 模式編輯行為。
+    - `motions.ts`：Vim 模組中的 `motions` 模組，負責該主題下的具體實現。
+    - `operators.ts`：Vim 模組中的 `operators` 模組，負責該主題下的具體實現。
+    - `textObjects.ts`：Vim 模組中的 `textObjects` 模組，負責該主題下的具體實現。
+    - `transitions.ts`：Vim 模組中的 `transitions` 模組，負責該主題下的具體實現。
+    - `types.ts`：定義Vim 模組使用的型別、介面或結構。
+  - `voice/`：語音模式開關與語音能力邊界。
+    - `voiceModeEnabled.ts`：語音模組中的 `voiceModeEnabled` 模組，負責該主題下的具體實現。
+
+## 3. 使用建議
+
+- 若你要先抓主幹，優先看 `main.tsx`、`query.ts`、`commands.ts`、`tools.ts`、`components/App.tsx`、`components/PromptInput/PromptInput.tsx`。
+- 若你要排查平臺能力，重點看 `commands/`、`tools/`、`services/`、`utils/plugins/`、`utils/permissions/`、`utils/swarm/`。
+- 若你要補齊元件理解，可把本文與 `analysis/components/` 下幾章對照著讀。
